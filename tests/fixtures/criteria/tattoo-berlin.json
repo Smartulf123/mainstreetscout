@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "request": "Tattoo artists in Berlin who post flash designs and have a public email.",
+  "subject": "tattoo artists who post flash designs",
+  "location": { "text": "Berlin", "country": "DE" },
+  "languages": ["de", "en"],
+  "checks": [
+    {
+      "id": "flash",
+      "type": "judge",
+      "level": "must",
+      "label": "posts flash designs available to book",
+      "question": "Does this account post flash tattoo designs that customers can pick from?"
+    },
+    {
+      "id": "email",
+      "type": "contact",
+      "level": "must",
+      "label": "public email",
+      "anyOf": ["email"]
+    }
+  ]
+}

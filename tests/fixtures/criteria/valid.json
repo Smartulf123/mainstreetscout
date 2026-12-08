@@ -1,0 +1,54 @@
+{
+  "version": 2,
+  "request": "the user's own words",
+  "subject": "pottery studios that run classes",
+  "location": { "text": "Oslo", "country": "NO" },
+  "languages": ["no", "en"],
+  "searchTerms": ["keramikkurs", "dreiekurs"],
+  "checks": [
+    {
+      "id": "followers",
+      "type": "followers",
+      "level": "must",
+      "label": "under 10,000 followers",
+      "max": 10000
+    },
+    {
+      "id": "active",
+      "type": "active",
+      "level": "must",
+      "label": "posted in the last 90 days",
+      "days": 90
+    },
+    {
+      "id": "no-site",
+      "type": "link",
+      "level": "must",
+      "label": "no own website",
+      "notKinds": ["own-site", "booking-platform"]
+    },
+    {
+      "id": "signup-words",
+      "type": "mentions",
+      "level": "nice",
+      "label": "mentions sign-up or payment by message",
+      "anyOf": ["påmelding", "vipps", "send meg en melding"]
+    },
+    {
+      "id": "contact",
+      "type": "contact",
+      "level": "nice",
+      "label": "public email or phone",
+      "anyOf": ["email", "phone"]
+    },
+    {
+      "id": "runs-classes",
+      "type": "judge",
+      "level": "must",
+      "label": "runs classes people can join",
+      "question": "Does this account run classes or workshops that members of the public can sign up for?"
+    }
+  ],
+  "exclude": { "handles": [], "crmCsv": null },
+  "limit": 25
+}
