@@ -1,0 +1,22 @@
+{
+  "url": "https://www.instagram.com/example_pottery/",
+  "title": "Example Pottery (@example_pottery) • Instagram photos and videos",
+  "bioLinks": ["https://forms.gle/abc"],
+  "unavailable": false,
+  "loginWall": false,
+  "metaDescription": "1,078 Followers, 210 Following, 88 Posts - Example Pottery (@example_pottery) on Instagram: \"Keramikkverksted i Oslo. Kurs hver uke. Påmelding på sms. post@example-pottery.test\"",
+  "posts": [
+    {
+      "href": "/example_pottery/p/OLD1/",
+      "alt": "Photo by Example Pottery on March 01, 2024. May be an image of a bowl."
+    },
+    {
+      "href": "/example_pottery/p/NEW1/",
+      "alt": "Photo by Example Pottery on December 08, 2026. May be an image of a bowl."
+    },
+    {
+      "href": "/example_pottery/p/NEW2/",
+      "alt": "Photo by Example Pottery on December 04, 2026. May be an image of a bowl."
+    }
+  ]
+}
