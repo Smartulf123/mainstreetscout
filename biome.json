@@ -8,9 +8,18 @@
       "!.superpowers",
       "!test-results",
       "!playwright-report",
-      "!mainstreetscout-runs"
+      "!mainstreetscout-runs",
+      "!tests/fixtures/html"
     ]
   },
-  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
-  "javascript": { "formatter": { "quoteStyle": "single" } }
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  }
 }
