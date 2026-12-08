@@ -1,0 +1,156 @@
+# Writing criteria.json
+
+The user describes what they want. Your job is to write that down as a file the scripts can check, without adding anything they did not ask for.
+
+## The fields
+
+| Field | What goes in it |
+|---|---|
+| `version` | Always `2`. |
+| `request` | The user's own words, copied. |
+| `subject` | What to find, short, in the user's words: "pottery studios that run classes". Required. |
+| `location` | `{ "text": "Oslo", "country": "NO" }`, `{ "text": "Scandinavia" }`, or `null` for anywhere. `country` is an optional two-letter code; it is only used to offer hint packs. |
+| `languages` | Two-letter codes of the languages to search in. Default `["en"]`. Add the local language for a local search. |
+| `searchTerms` | Extra words for discovery, such as the local word for the subject ("keramikkurs"). Optional. |
+| `checks` | The conditions, each `must` or `nice`. See below. |
+| `exclude` | `{ "handles": ["@known"], "crmCsv": "crm-export.csv" }` to skip accounts the user already knows. A relative CSV path is read from the folder that holds the run folders. |
+| `limit` | How many qualified leads to stop at. Default 25, at most 100. |
+
+## Choosing a check type
+
+| The user says | Type | Example |
+|---|---|---|
+| "under 10k followers", "at least 500 followers" | `followers` | `{ "max": 10000 }` |
+| "posted recently", "active in the last 3 months" | `active` | `{ "days": 90 }` |
+| "mentions workshops", "says wholesale" | `mentions` | `{ "anyOf": ["workshop", "workshops"] }`; `allOf` when every word must appear |
+| "no website", "links to a shop", "uses a booking page" | `link` | `{ "notKinds": ["own-site", "booking-platform"] }` or `{ "kinds": ["shop"] }` |
+| "has an email", "public phone number" | `contact` | `{ "anyOf": ["email"] }` |
+| anything that needs reading or seeing | `judge` | `{ "question": "Does this account post flash tattoo designs customers can pick from?" }` |
+
+Link kinds: `none` (no link in bio), `own-site`, `link-page` (Linktree and similar), `form`, `booking-platform`, `shop`, `messaging`, `social`. "No website" usually means `notKinds: ["own-site", "booking-platform"]`; a link page is allowed because it is not a website of their own.
+
+`mentions` only finds exact words and phrases, in the bio and in search result text. Logged-out profiles hide captions, so add the forms people actually write (singular, plural, local language).
+
+## Must or nice to have
+
+- Words like "must", "only", "need", "has to", or a plain condition in the request ("pottery studios in Oslo that run classes") mean `must`.
+- Words like "ideally", "bonus", "preferably", "if possible" mean `nice`.
+- When it is unclear, ask once. Do not turn a wish into a hard rule.
+
+## Writing a judge question
+
+One yes-or-no question about something visible on the profile. Good: "Does this account run classes or workshops that members of the public can sign up for?" Too vague: "Is this a good lead?" The agent answers it later from the bio, search snippets and a screenshot, so ask about what those can show.
+
+## When the request is incomplete
+
+- No subject ("find me some leads"): ask what kind of accounts and where. Do not search.
+- No place: search anywhere and say so. Ask only if the subject makes no sense without one.
+- No conditions at all: run with no checks and say that every account found will count as qualified.
+
+## Worked examples
+
+### Pottery classes in Oslo (Norwegian)
+
+Request: "Finn keramikkverksteder i Oslo som holder kurs, under 10k følgere, uten egen nettside."
+
+```json
+{
+  "version": 2,
+  "request": "Finn keramikkverksteder i Oslo som holder kurs, under 10k følgere, uten egen nettside.",
+  "subject": "keramikkverksteder som holder kurs",
+  "location": { "text": "Oslo", "country": "NO" },
+  "languages": ["no"],
+  "searchTerms": ["keramikkurs", "dreiekurs"],
+  "checks": [
+    { "id": "followers", "type": "followers", "level": "must", "label": "under 10,000 followers", "max": 10000 },
+    { "id": "no-site", "type": "link", "level": "must", "label": "no own website", "notKinds": ["own-site", "booking-platform"] },
+    { "id": "classes", "type": "judge", "level": "must", "label": "runs classes", "question": "Does this account run pottery classes people can sign up for?" }
+  ]
+}
+```
+
+### Tattoo artists posting flash in Berlin (German)
+
+Request: "Tattoo artists in Berlin who post flash designs and have a public email."
+
+```json
+{
+  "version": 2,
+  "request": "Tattoo artists in Berlin who post flash designs and have a public email.",
+  "subject": "tattoo artists who post flash designs",
+  "location": { "text": "Berlin", "country": "DE" },
+  "languages": ["de", "en"],
+  "searchTerms": ["flash tattoo", "tattoo flash"],
+  "checks": [
+    { "id": "flash", "type": "judge", "level": "must", "label": "posts flash designs", "question": "Does this account post flash tattoo designs customers can pick from?" },
+    { "id": "email", "type": "contact", "level": "must", "label": "public email", "anyOf": ["email"] }
+  ]
+}
+```
+
+No check about bookings, prices or websites: the user did not ask for one.
+
+### Vegan bakeries with wholesale in Scandinavia (no city)
+
+```json
+{
+  "version": 2,
+  "request": "Vegan bakeries anywhere in Scandinavia that take wholesale orders.",
+  "subject": "vegan bakeries",
+  "location": { "text": "Scandinavia" },
+  "languages": ["en", "no", "sv", "da"],
+  "checks": [
+    { "id": "wholesale", "type": "judge", "level": "must", "label": "takes wholesale orders", "question": "Does this bakery say it sells wholesale or supplies cafés and shops?" },
+    { "id": "active", "type": "active", "level": "nice", "label": "posted in the last 60 days", "days": 60 }
+  ]
+}
+```
+
+### Ceramicists who sell online (no location)
+
+```json
+{
+  "version": 2,
+  "request": "Ceramicists who sell online through a shop link, active this month.",
+  "subject": "ceramicists selling their work",
+  "location": null,
+  "languages": ["en"],
+  "checks": [
+    { "id": "shop", "type": "link", "level": "must", "label": "links to a shop", "kinds": ["shop", "own-site", "link-page"] },
+    { "id": "active", "type": "active", "level": "must", "label": "posted in the last 30 days", "days": 30 }
+  ]
+}
+```
+
+### Surf schools in Lisbon (Portuguese)
+
+```json
+{
+  "version": 2,
+  "request": "Escolas de surf em Lisboa, idealmente com WhatsApp no perfil.",
+  "subject": "escolas de surf",
+  "location": { "text": "Lisboa", "country": "PT" },
+  "languages": ["pt", "en"],
+  "searchTerms": ["escola de surf", "aulas de surf"],
+  "checks": [
+    { "id": "whatsapp", "type": "link", "level": "nice", "label": "WhatsApp link in bio", "kinds": ["messaging"] }
+  ]
+}
+```
+
+### Dog groomers in London (English)
+
+```json
+{
+  "version": 2,
+  "request": "Independent dog groomers in London with fewer than 5,000 followers who posted in the last two months.",
+  "subject": "independent dog groomers",
+  "location": { "text": "London", "country": "GB" },
+  "languages": ["en"],
+  "checks": [
+    { "id": "followers", "type": "followers", "level": "must", "label": "under 5,000 followers", "max": 5000 },
+    { "id": "active", "type": "active", "level": "must", "label": "posted in the last 60 days", "days": 60 },
+    { "id": "independent", "type": "judge", "level": "must", "label": "independent groomer, not a chain", "question": "Is this a single independent groomer or small salon rather than a chain or franchise?" }
+  ]
+}
+```

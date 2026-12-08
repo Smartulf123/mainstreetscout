@@ -19,6 +19,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - run: node skills/mainstreetscout/scripts/check-skill.mjs
 
   browser:
     runs-on: ubuntu-latest
