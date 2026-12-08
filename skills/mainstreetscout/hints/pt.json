@@ -1,0 +1,23 @@
+{
+  "lang": "pt",
+  "name": "Português",
+  "countries": ["PT", "BR"],
+  "groups": {
+    "signup": {
+      "label": "Ways people sign up, book or pay",
+      "phrases": ["inscrição", "chama no direct", "manda mensagem", "pix", "mb way"]
+    },
+    "classes": {
+      "label": "Classes and workshops",
+      "phrases": ["oficina", "aula", "curso"]
+    },
+    "shop": {
+      "label": "Selling products",
+      "phrases": ["loja online", "encomendas"]
+    },
+    "contact": {
+      "label": "Contact",
+      "phrases": ["whatsapp", "liga"]
+    }
+  }
+}

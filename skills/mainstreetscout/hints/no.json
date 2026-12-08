@@ -1,0 +1,23 @@
+{
+  "lang": "no",
+  "name": "Norsk",
+  "countries": ["NO"],
+  "groups": {
+    "signup": {
+      "label": "Ways people sign up, book or pay",
+      "phrases": ["påmelding", "send meg en melding", "send oss en melding", "dm for", "vipps"]
+    },
+    "classes": {
+      "label": "Classes and workshops",
+      "phrases": ["kurs", "workshop", "verksted"]
+    },
+    "shop": {
+      "label": "Selling products",
+      "phrases": ["nettbutikk", "bestilling", "sendes i posten"]
+    },
+    "contact": {
+      "label": "Contact",
+      "phrases": ["ring", "sms", "e-post"]
+    }
+  }
+}

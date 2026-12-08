@@ -2,9 +2,11 @@
 import { expect, it } from 'vitest';
 import { parseCsv, toCsv } from '../skills/mainstreetscout/scripts/lib/csv.mjs';
 
+const BOM = String.fromCharCode(0xfeff);
+
 it('quotes commas, quotes, line breaks and keeps emoji', () => {
   const csv = toCsv([{ handle: 'studio_a', bio: 'Kurs, "workshops"\nOslo 🏺' }], ['handle', 'bio']);
-  expect(csv).toBe('﻿handle,bio\r\nstudio_a,"Kurs, ""workshops""\nOslo 🏺"\r\n');
+  expect(csv).toBe(`${BOM}handle,bio\r\nstudio_a,"Kurs, ""workshops""\nOslo 🏺"\r\n`);
 });
 
 it('round-trips through parseCsv', () => {
@@ -16,11 +18,11 @@ it('round-trips through parseCsv', () => {
 });
 
 it('writes null and undefined as empty cells', () => {
-  expect(toCsv([{ a: null, b: undefined }], ['a', 'b'])).toBe('﻿a,b\r\n,\r\n');
+  expect(toCsv([{ a: null, b: undefined }], ['a', 'b'])).toBe(`${BOM}a,b\r\n,\r\n`);
 });
 
 it('joins arrays with semicolons', () => {
-  expect(toCsv([{ a: ['x', 'y'] }], ['a'])).toBe('﻿a\r\nx; y\r\n');
+  expect(toCsv([{ a: ['x', 'y'] }], ['a'])).toBe(`${BOM}a\r\nx; y\r\n`);
 });
 
 it('reads LF files without a BOM', () => {

@@ -7,7 +7,8 @@
  */
 export function parseCount(text) {
   if (typeof text !== 'string') return null;
-  const clean = text.replace(/[\s  ,]/g, '');
+  // \s also covers the non-breaking and narrow no-break spaces some locales use.
+  const clean = text.replace(/[\s,]/g, '');
   const match = /^(\d+(?:\.\d+)?)([kKmM])?$/.exec(clean);
   if (!match) return null;
   const value = Number(match[1]);

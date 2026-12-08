@@ -1,0 +1,23 @@
+{
+  "lang": "en",
+  "name": "English",
+  "countries": ["GB", "US", "IE", "AU", "CA", "NZ"],
+  "groups": {
+    "signup": {
+      "label": "Ways people sign up, book or pay",
+      "phrases": ["dm to book", "message us", "link in bio", "venmo", "cash app", "zelle", "paypal"]
+    },
+    "classes": {
+      "label": "Classes and workshops",
+      "phrases": ["class", "workshop", "course", "lessons"]
+    },
+    "shop": {
+      "label": "Selling products",
+      "phrases": ["shop now", "orders open", "ships worldwide", "made to order"]
+    },
+    "contact": {
+      "label": "Contact",
+      "phrases": ["email us", "text us", "whatsapp"]
+    }
+  }
+}

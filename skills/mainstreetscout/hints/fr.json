@@ -1,0 +1,23 @@
+{
+  "lang": "fr",
+  "name": "Français",
+  "countries": ["FR", "BE", "CH", "CA"],
+  "groups": {
+    "signup": {
+      "label": "Ways people sign up, book or pay",
+      "phrases": ["inscription", "en mp", "par message", "lydia"]
+    },
+    "classes": {
+      "label": "Classes and workshops",
+      "phrases": ["atelier", "cours", "stage"]
+    },
+    "shop": {
+      "label": "Selling products",
+      "phrases": ["boutique en ligne", "commandes"]
+    },
+    "contact": {
+      "label": "Contact",
+      "phrases": ["appelez", "par mail"]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "lang": "da",
+  "name": "Dansk",
+  "countries": ["DK"],
+  "groups": {
+    "signup": {
+      "label": "Ways people sign up, book or pay",
+      "phrases": ["tilmelding", "send en besked", "mobilepay"]
+    },
+    "classes": {
+      "label": "Classes and workshops",
+      "phrases": ["kursus", "workshop"]
+    },
+    "shop": {
+      "label": "Selling products",
+      "phrases": ["webshop", "bestilling"]
+    },
+    "contact": {
+      "label": "Contact",
+      "phrases": ["ring", "sms", "mail"]
+    }
+  }
+}

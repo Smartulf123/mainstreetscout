@@ -1,0 +1,23 @@
+{
+  "lang": "sv",
+  "name": "Svenska",
+  "countries": ["SE"],
+  "groups": {
+    "signup": {
+      "label": "Ways people sign up, book or pay",
+      "phrases": ["anmälan", "skicka ett meddelande", "swish"]
+    },
+    "classes": {
+      "label": "Classes and workshops",
+      "phrases": ["kurs", "workshop"]
+    },
+    "shop": {
+      "label": "Selling products",
+      "phrases": ["webbshop", "beställning"]
+    },
+    "contact": {
+      "label": "Contact",
+      "phrases": ["ring", "sms", "mejla"]
+    }
+  }
+}

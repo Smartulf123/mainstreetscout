@@ -1,0 +1,23 @@
+{
+  "lang": "es",
+  "name": "Español",
+  "countries": ["ES", "MX", "AR", "CO", "CL"],
+  "groups": {
+    "signup": {
+      "label": "Ways people sign up, book or pay",
+      "phrases": ["inscripción", "escríbenos", "reserva por dm", "bizum"]
+    },
+    "classes": {
+      "label": "Classes and workshops",
+      "phrases": ["taller", "clases", "curso"]
+    },
+    "shop": {
+      "label": "Selling products",
+      "phrases": ["tienda online", "pedidos"]
+    },
+    "contact": {
+      "label": "Contact",
+      "phrases": ["whatsapp", "llámanos"]
+    }
+  }
+}

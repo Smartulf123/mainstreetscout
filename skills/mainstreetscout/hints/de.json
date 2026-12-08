@@ -1,0 +1,23 @@
+{
+  "lang": "de",
+  "name": "Deutsch",
+  "countries": ["DE", "AT", "CH"],
+  "groups": {
+    "signup": {
+      "label": "Ways people sign up, book or pay",
+      "phrases": ["anmeldung", "schreib mir", "per dm", "paypal"]
+    },
+    "classes": {
+      "label": "Classes and workshops",
+      "phrases": ["kurs", "workshop"]
+    },
+    "shop": {
+      "label": "Selling products",
+      "phrases": ["onlineshop", "bestellung"]
+    },
+    "contact": {
+      "label": "Contact",
+      "phrases": ["anrufen", "e-mail"]
+    }
+  }
+}

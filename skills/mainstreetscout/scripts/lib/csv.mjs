@@ -1,5 +1,7 @@
 // @ts-check
 
+const BOM = String.fromCharCode(0xfeff);
+
 /** @param {unknown} value */
 function cell(value) {
   if (value === null || value === undefined) return '';
@@ -15,7 +17,7 @@ function cell(value) {
 export function toCsv(rows, columns) {
   const lines = [columns.map(cell).join(',')];
   for (const row of rows) lines.push(columns.map((c) => cell(row[c])).join(','));
-  return `﻿${lines.join('\r\n')}\r\n`;
+  return `${BOM}${lines.join('\r\n')}\r\n`;
 }
 
 /**
@@ -23,7 +25,7 @@ export function toCsv(rows, columns) {
  * @returns {string[][]}
  */
 export function parseCsv(text) {
-  const source = text.replace(/^﻿/, '');
+  const source = text.startsWith(BOM) ? text.slice(1) : text;
   /** @type {string[][]} */
   const rows = [];
   /** @type {string[]} */
