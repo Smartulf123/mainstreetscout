@@ -24,6 +24,42 @@
     }
   }
 
+  // A bio with several links shows "site and N more" as a button; the full list sits in embedded JSON.
+  for (const script of Array.from(document.querySelectorAll('script'))) {
+    const text = script.textContent || '';
+    const start = text.indexOf('"bio_links":[');
+    if (start === -1) continue;
+    let depth = 0;
+    let inString = false;
+    let end = -1;
+    for (let i = start + '"bio_links":'.length; i < text.length; i++) {
+      const ch = text[i];
+      if (inString) {
+        if (ch === '\\') i++;
+        else if (ch === '"') inString = false;
+      } else if (ch === '"') inString = true;
+      else if (ch === '[' || ch === '{') depth++;
+      else if (ch === ']' || ch === '}') {
+        depth--;
+        if (depth === 0) {
+          end = i + 1;
+          break;
+        }
+      }
+    }
+    if (end === -1) continue;
+    try {
+      for (const link of JSON.parse(text.slice(start + '"bio_links":'.length, end))) {
+        if (link && typeof link.url === 'string' && link.url.startsWith('http')) {
+          bioLinks.add(link.url);
+        }
+      }
+    } catch {
+      continue;
+    }
+    break;
+  }
+
   const posts = Array.from(document.querySelectorAll('main a[href*="/p/"], main a[href*="/reel/"]'))
     .slice(0, 12)
     .map((anchor) => ({

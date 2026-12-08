@@ -25,6 +25,16 @@ test('reads a profile page', async ({ page }) => {
   expect(raw).toMatchObject({ unavailable: false, loginWall: false });
 });
 
+test('reads every link when the bio shows "and N more" as a button', async ({ page }) => {
+  await page.setContent(html('profile-multilink.html'));
+  const raw = await page.evaluate(snippet());
+  expect(raw.bioLinks).toEqual([
+    'https://www.threads.com/@example_studio',
+    'https://www.example-studio.com/news?a=1&b=[2]',
+    'https://forms.gle/xyz',
+  ]);
+});
+
 test('flags an unavailable profile', async ({ page }) => {
   await page.setContent(html('profile-unavailable.html'));
   expect((await page.evaluate(snippet())).unavailable).toBe(true);
