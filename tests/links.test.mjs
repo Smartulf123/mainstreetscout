@@ -9,6 +9,7 @@ it.each([
   ['https://docs.google.com/forms/d/e/xyz/viewform', 'form'],
   ['https://wa.me/4790000000', 'messaging'],
   ['https://www.facebook.com/studioa', 'social'],
+  ['https://www.threads.com/@studio_a?xmt=abc', 'social'],
   ['https://studio-a.myshopify.com/', 'shop'],
   ['https://studio-a.com/', 'own-site'],
 ])('%s is %s', (url, kind) => {

@@ -32,6 +32,7 @@ export const LINK_DOMAINS = {
     'tiktok.com',
     'youtube.com',
     'threads.net',
+    'threads.com',
     'pinterest.com',
     'x.com',
     'twitter.com',
