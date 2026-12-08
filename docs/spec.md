@@ -196,5 +196,5 @@ Leads whose `must` checks include a `judge` check are marked "agent judged" in e
 ## Decisions
 
 - GitHub owner account: Smartulf123 (repo `Smartulf123/mainstreetscout`).
-- Git author: Kasper Aune Dahl, kasperaunedahl@gmail.com.
+- Git author: Kasper Aune Dahl.
 - Work happens on `main` with a local commit per task. Nothing is pushed without Kasper's go-ahead.
