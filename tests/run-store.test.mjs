@@ -147,3 +147,19 @@ it('returns a 3 to 6 second wait', () => {
     waitSeconds: 6,
   });
 });
+
+it('reads bare handles from an Instagram column and URLs in the exclusion list', () => {
+  writeFileSync(
+    path.join(tmp, 'bare.csv'),
+    'Name,Instagram handle,Notes\nMudder,studiomudder,met 2026\nKiln,@Kiln.Room,\n',
+  );
+  const c = criteria({
+    exclude: { handles: ['https://www.instagram.com/UrlHandle/'], crmCsv: 'bare.csv' },
+  });
+  const excluded = loadExcludedHandles(c, run);
+  expect(excluded.has('studiomudder')).toBe(true);
+  expect(excluded.has('kiln.room')).toBe(true);
+  expect(excluded.has('urlhandle')).toBe(true);
+  expect(excluded.has('mudder')).toBe(false);
+  expect(excluded.has('met 2026')).toBe(false);
+});

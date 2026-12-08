@@ -1,4 +1,5 @@
 // @ts-check
+import { normalizeInstagramUrl } from './instagram-url.mjs';
 import { LINK_KINDS } from './links.mjs';
 
 /** @typedef {import('./types.mjs').Criteria} Criteria */
@@ -58,7 +59,11 @@ export function validateCriteria(input) {
 
   const exclude = isObject(raw.exclude) ? raw.exclude : {};
   const handles = [
-    ...new Set(stringList(exclude.handles).map((h) => h.trim().replace(/^@/, '').toLowerCase())),
+    ...new Set(
+      stringList(exclude.handles).map(
+        (h) => normalizeInstagramUrl(h.trim()).handle ?? h.trim().replace(/^@/, '').toLowerCase(),
+      ),
+    ),
   ];
 
   return {

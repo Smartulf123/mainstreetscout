@@ -63,11 +63,21 @@ export function loadExcludedHandles(criteria, runDir) {
   const csvPath = criteria.exclude.crmCsv;
   if (csvPath) {
     const resolved = path.isAbsolute(csvPath) ? csvPath : path.join(path.dirname(runDir), csvPath);
-    for (const cell of parseCsv(readFileSync(resolved, 'utf8')).flat()) {
-      const value = cell.trim();
-      if (value.startsWith('@')) handles.add(value.slice(1).toLowerCase());
-      const handle = normalizeInstagramUrl(value).handle;
-      if (handle) handles.add(handle);
+    const [header = [], ...rows] = parseCsv(readFileSync(resolved, 'utf8'));
+    // CRM exports often hold bare handles, so trust bare values only in an Instagram or handle column.
+    const handleColumns = header
+      .map((name, i) => (/instagram|handle|\big\b/i.test(name) ? i : -1))
+      .filter((i) => i >= 0);
+    for (const row of [header, ...rows]) {
+      row.forEach((cell, i) => {
+        const value = cell.trim();
+        const handle = normalizeInstagramUrl(value).handle;
+        if (handle) handles.add(handle);
+        else if (value.startsWith('@')) handles.add(value.slice(1).toLowerCase());
+        else if (row !== header && handleColumns.includes(i) && /^[a-z0-9._]{1,30}$/i.test(value)) {
+          handles.add(value.toLowerCase());
+        }
+      });
     }
   }
   return handles;
