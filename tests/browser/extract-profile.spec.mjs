@@ -35,6 +35,12 @@ test('reads every link when the bio shows "and N more" as a button', async ({ pa
   ]);
 });
 
+test('flags a private profile as unavailable', async ({ page }) => {
+  await page.setContent(html('profile-private.html'));
+  const raw = await page.evaluate(snippet());
+  expect(raw).toMatchObject({ unavailable: true, loginWall: false });
+});
+
 test('flags an unavailable profile', async ({ page }) => {
   await page.setContent(html('profile-unavailable.html'));
   expect((await page.evaluate(snippet())).unavailable).toBe(true);

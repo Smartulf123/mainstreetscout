@@ -70,9 +70,17 @@
   const loginWall =
     location.pathname.startsWith('/accounts/login') ||
     (Boolean(document.querySelector('input[name="password"]')) && metaDescription === '');
+  // Logged out, a private profile still shows its counts but no posts.
+  const isPrivate =
+    /this account is private/i.test(document.body?.innerText || '') ||
+    Array.from(document.querySelectorAll('script')).some((s) =>
+      (s.textContent || '').includes('"is_private":true'),
+    );
   const unavailable =
     !loginWall &&
-    (/isn.t available/i.test(document.title) || (metaDescription === '' && posts.length === 0));
+    (isPrivate ||
+      /isn.t available/i.test(document.title) ||
+      (metaDescription === '' && posts.length === 0));
 
   return {
     url: location.href,
