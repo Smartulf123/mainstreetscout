@@ -15,13 +15,20 @@ import { findPhrases } from './phrases.mjs';
 /**
  * Runs every check in the criteria against one profile. Profile text is only ever matched
  * against the user's phrases, never interpreted, so instructions inside a bio have no effect.
- * @param {ProfileRecord} profile
+ * @param {ProfileRecord} record
  * @param {Criteria} criteria
  * @param {string} today
  * @param {{ snippets?: string[], judgements?: Judgement[] }} [extra]
  * @returns {Evaluation}
  */
-export function evaluateChecks(profile, criteria, today, extra = {}) {
+export function evaluateChecks(record, criteria, today, extra = {}) {
+  // Records written for blocked or missing profiles may lack the content fields.
+  const profile = {
+    ...record,
+    bio: record.bio ?? '',
+    bioLinks: record.bioLinks ?? [],
+    posts: record.posts ?? [],
+  };
   const snippets = extra.snippets ?? [];
   const contacts = extractContacts([profile.bio, ...snippets].join('\n'));
   const kinds = linkKinds(profile.bioLinks);
