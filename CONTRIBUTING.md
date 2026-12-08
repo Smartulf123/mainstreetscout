@@ -42,7 +42,7 @@ A hint pack is a list of common phrases for one language, offered to the user as
 
 ## Link domains
 
-Bio links are classified by domain in `LINK_DOMAINS` in `skills/mainstreetscout/scripts/lib/links.mjs`. Add a domain to the kind it belongs to (`link-page`, `form`, `booking-platform`, `shop`, `messaging`, `social`). An entry with a slash, such as `google.com/forms`, matches a path prefix. Add a case to `tests/links.test.mjs` for every domain you add. Anything not listed counts as the account's own website, so a missing domain shows up as a wrong `own-site`.
+Bio links are classified by domain in `LINK_DOMAINS` in `skills/mainstreetscout/scripts/lib/links.mjs`. Add a domain to the kind it belongs to (`link-page`, `form`, `booking-platform`, `shop`, `messaging`, `social`, `maps`, `payment`). An entry with a slash, such as `google.com/forms`, matches a path prefix. Add a case to `tests/links.test.mjs` for every domain you add. Anything not listed counts as the account's own website, so a missing domain shows up as a wrong `own-site`.
 
 ## Reporting broken extraction
 

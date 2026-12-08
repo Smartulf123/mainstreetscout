@@ -23,3 +23,18 @@ it('lists distinct kinds and reports none for no links', () => {
   ]);
   expect(linkKinds([])).toEqual(['none']);
 });
+
+it.each([
+  ['https://www.linkedin.com/in/example', 'social'],
+  ['https://snapchat.com/add/example', 'social'],
+  ['https://open.spotify.com/artist/abc', 'social'],
+  ['https://youtu.be/abc', 'social'],
+  ['https://wa.link/abc123', 'messaging'],
+  ['https://g.page/example-studio', 'maps'],
+  ['https://maps.app.goo.gl/abc', 'maps'],
+  ['https://www.google.com/maps/place/Example', 'maps'],
+  ['https://vipps.no/example', 'payment'],
+  ['https://paypal.me/example', 'payment'],
+])('does not count %s as an own website', (url, kind) => {
+  expect(classifyLink(url)).toBe(kind);
+});

@@ -27,7 +27,7 @@ The user describes what they want. Your job is to write that down as a file the 
 | "has an email", "public phone number" | `contact` | `{ "anyOf": ["email"] }` |
 | anything that needs reading or seeing | `judge` | `{ "question": "Does this account post flash tattoo designs customers can pick from?" }` |
 
-Link kinds: `none` (no link in bio), `own-site`, `link-page` (Linktree and similar), `form`, `booking-platform`, `shop`, `messaging`, `social`. "No website" usually means `notKinds: ["own-site", "booking-platform"]`; a link page is allowed because it is not a website of their own.
+Link kinds: `none` (no link in bio), `own-site`, `link-page` (Linktree and similar), `form`, `booking-platform`, `shop`, `messaging`, `social`, `maps` (Google or Apple Maps), `payment` (Vipps, PayPal and similar). "No website" usually means `notKinds: ["own-site", "booking-platform"]`; a link page is allowed because it is not a website of their own.
 
 `mentions` only finds exact words and phrases, in the bio and in search result text. Logged-out profiles hide captions, so add the forms people actually write (singular, plural, local language).
 

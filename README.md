@@ -61,7 +61,7 @@ The scripts need Node 20 or newer. They have no dependencies to install.
 | `followers` | follower count between a minimum and a maximum | "under 10k followers" |
 | `active` | latest post within a number of days | "posted in the last 3 months" |
 | `mentions` | words or phrases in the bio or search results | "mentions workshops" |
-| `link` | what the bio link is: none, own website, link page, form, booking platform, shop, messaging, social | "no website of their own" |
+| `link` | what the bio link is: none, own website, link page, form, booking platform, shop, messaging, social, maps, payment | "no website of their own" |
 | `contact` | a public email or phone number | "has a public email" |
 | `judge` | a yes-or-no question Claude answers from what the profile shows | "posts flash designs customers can pick from" |
 

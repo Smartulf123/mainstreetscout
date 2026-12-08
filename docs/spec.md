@@ -123,7 +123,7 @@ Rust was considered and rejected for v1: the slow part is the network, not our c
   - `followers`: `min` and/or `max`.
   - `active`: `days` (the newest post must be at most this many days old).
   - `mentions`: `anyOf` (phrases; passes when any appears in the bio, post text or search result text), optional `allOf`.
-  - `link`: `kinds` (passes when the bio links include any of these kinds) and/or `notKinds` (fails when any link is of these kinds). Kinds: `none`, `own-site`, `link-page`, `form`, `booking-platform`, `shop`, `messaging`, `social`.
+  - `link`: `kinds` (passes when the bio links include any of these kinds) and/or `notKinds` (fails when any link is of these kinds). Kinds: `none`, `own-site`, `link-page`, `form`, `booking-platform`, `shop`, `messaging`, `social`, `maps`, `payment`.
   - `contact`: `anyOf` of `email`, `phone`.
   - `judge`: `question`, answered by the agent from the profile text and screenshot. Pass or fail always needs a quote or a described visual detail as evidence.
 - `limit`: number of qualified leads to stop at. Default 25, maximum 100.
