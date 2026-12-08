@@ -22,3 +22,27 @@ What the live pages showed that the fixtures did not:
 - **Collaboration posts.** Two profiles had grid posts owned by another account (a joint post). They appear in the profile's own grid, so they count as the profile's activity. That is the intended reading.
 - **`threads.com` links.** A bio linked to `threads.com`, which was classified as `own-site` because only `threads.net` was listed. Fixed: `threads.com` is now `social`, with a test.
 - Telegram links (`t.me`) were classified as `messaging`, as expected.
+
+## End-to-end run, 8 December 2026
+
+Three runs through the scripts against live, logged-out Instagram, with `limit` 10 each. The browser was the built-in browser of the Claude desktop app running the same extraction snippet; criteria confirmation and hint handling were covered by the skill evals (`docs/evals.md`) instead of a fresh session.
+
+| Run | Language | Checks | Candidates | Visited | Qualified | Manual look | Rejected |
+|---|---|---|---|---|---|---|---|
+| Bakeries in Lyon | French | followers must, active must (60 days) | 7 | 7 | 4 | 1 | 2 |
+| Pottery classes in London | English | followers must, judge must | 8 | 8 | 5 | 1 | 2 |
+| Handmade leather goods, no location | German | followers must, contact nice (email) | 3 | 3 | 3 | 0 | 0 |
+
+Two post URLs were opened to find their account name (`needs-handle`). No login wall appeared in 20 page loads; the sign-up dialog that appeared after a few visits closed with Escape. Every check result had evidence, `mss judge` refused an empty evidence string, every judged lead was marked "agent judged", no qualified lead failed an `active` must, and each `leads.md` ended with the comma-separated link list.
+
+Problems found and fixed, each with a failing test first:
+
+- **Bios with several links.** Instagram shows "site.com and 3 more" as a button, not a link, so the snippet saw only the Threads link and a website went unnoticed. A "no website" check would have passed wrongly. The snippet now also reads the `bio_links` list that the page embeds as JSON.
+- **Accounts with no posts.** An account whose meta description said "0 Posts" got "could not confirm" on an `active` check instead of failing it. Profiles now carry `postCount`, and zero posts fails the check.
+- **Doubled full stop.** A request that already ended with a full stop was printed with two in `leads.md`.
+
+Noted, not changed:
+
+- Opening a post page to find its account name does not count against the 60-visit budget.
+- The Evidence column in `leads.md` shows the first check's evidence, which is often the follower count already shown in its own column. `leads.csv` has every check's evidence.
+- The same site can appear twice in `bio_link` when one copy has a trailing slash.

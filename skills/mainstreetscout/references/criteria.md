@@ -11,7 +11,7 @@ The user describes what they want. Your job is to write that down as a file the 
 | `subject` | What to find, short, in the user's words: "pottery studios that run classes". Required. |
 | `location` | `{ "text": "Oslo", "country": "NO" }`, `{ "text": "Scandinavia" }`, or `null` for anywhere. `country` is an optional two-letter code; it is only used to offer hint packs. |
 | `languages` | Two-letter codes of the languages to search in. Default `["en"]`. Add the local language for a local search. |
-| `searchTerms` | Extra words for discovery, such as the local word for the subject ("keramikkurs"). Optional. |
+| `searchTerms` | Short phrases people would type to find these accounts, such as the local word for the subject ("keramikkurs"). Without them the whole `subject` becomes the search query, which works badly when it is a long phrase. Optional, but add one to three. |
 | `checks` | The conditions, each `must` or `nice`. See below. |
 | `exclude` | `{ "handles": ["@known"], "crmCsv": "crm-export.csv" }` to skip accounts the user already knows. A relative CSV path is read from the folder that holds the run folders. |
 | `limit` | How many qualified leads to stop at. Default 25, at most 100. |
