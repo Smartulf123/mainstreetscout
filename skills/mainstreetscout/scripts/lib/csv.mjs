@@ -5,7 +5,10 @@ const BOM = String.fromCharCode(0xfeff);
 /** @param {unknown} value */
 function cell(value) {
   if (value === null || value === undefined) return '';
-  const text = Array.isArray(value) ? value.join('; ') : String(value);
+  const raw = Array.isArray(value) ? value.join('; ') : String(value);
+  // Bios come from strangers: a leading = + - @ would run as a formula, and digit strings lose their + or 0.
+  const text =
+    typeof value !== 'number' && (/^[=+\-@\t\r]/.test(raw) || /^0\d+$/.test(raw)) ? `'${raw}` : raw;
   return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 

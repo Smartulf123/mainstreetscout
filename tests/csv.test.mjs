@@ -31,3 +31,15 @@ it('reads LF files without a BOM', () => {
     ['A', 'https://instagram.com/a'],
   ]);
 });
+
+it('stops spreadsheets reading text as a formula or a number', () => {
+  const csv = toCsv(
+    [{ bio: '=HYPERLINK("http://x","click")', phones: '+4791234567', other: '0301234567', n: 42 }],
+    ['bio', 'phones', 'other', 'n'],
+  );
+  const [, row] = parseCsv(csv);
+  expect(row).toEqual(['\'=HYPERLINK("http://x","click")', "'+4791234567", "'0301234567", '42']);
+  for (const start of ['-', '@', '\t']) {
+    expect(parseCsv(toCsv([{ a: `${start}x` }], ['a']))[1][0]).toBe(`'${start}x`);
+  }
+});
