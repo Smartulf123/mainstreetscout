@@ -113,3 +113,9 @@ it('keeps a bio with commas, quotes and line breaks intact in the CSV', () => {
   const bioCol = rows[0].indexOf('bio');
   expect(rows.map((row) => row[bioCol])).toContain(BIO);
 });
+
+it('does not double the full stop after a request that already ends with one', () => {
+  const out = exportRun(seededRun, { ...crit, request: 'Pottery classes in Oslo.' }, today);
+  const md = readFileSync(out.markdown, 'utf8');
+  expect(md).toContain('Request: Pottery classes in Oslo. Visited');
+});

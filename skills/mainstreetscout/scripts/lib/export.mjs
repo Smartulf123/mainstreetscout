@@ -124,8 +124,10 @@ export function exportRun(runDir, criteria, today) {
  */
 function renderMarkdown(runDir, criteria, counts, qualified, unknown, unavailable) {
   const lines = [`# Leads: ${path.basename(runDir)}`, ''];
+  const request = String(criteria.request ?? criteria.subject).trim();
+  const stop = /[.!?]$/.test(request) ? '' : '.';
   lines.push(
-    `Request: ${criteria.request ?? criteria.subject}. Visited ${counts.visited}: ` +
+    `Request: ${request}${stop} Visited ${counts.visited}: ` +
       `${counts.qualified} qualified, ${counts.unknown} need a manual look, ` +
       `${counts.rejected} rejected, ${counts.unavailable} could not be read.`,
     '',
