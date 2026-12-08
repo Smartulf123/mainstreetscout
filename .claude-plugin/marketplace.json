@@ -1,0 +1,20 @@
+{
+  "name": "mainstreetscout",
+  "owner": {
+    "name": "Kasper Aune Dahl",
+    "url": "https://github.com/Smartulf123"
+  },
+  "metadata": {
+    "description": "Plain-language lead finder for small local businesses on Instagram.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "mainstreetscout",
+      "source": "./",
+      "description": "Plain-language lead finder for small local businesses on Instagram.",
+      "category": "productivity",
+      "version": "0.1.0"
+    }
+  ]
+}

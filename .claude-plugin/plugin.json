@@ -1,0 +1,13 @@
+{
+  "name": "mainstreetscout",
+  "version": "0.1.0",
+  "description": "Plain-language lead finder for small local businesses on Instagram.",
+  "author": {
+    "name": "Kasper Aune Dahl",
+    "url": "https://github.com/Smartulf123"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Smartulf123/mainstreetscout",
+  "homepage": "https://github.com/Smartulf123/mainstreetscout",
+  "keywords": ["leads", "instagram", "small business", "prospecting", "outreach"]
+}
