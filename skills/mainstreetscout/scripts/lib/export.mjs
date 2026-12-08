@@ -1,0 +1,177 @@
+// @ts-check
+import { writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { toCsv } from './csv.mjs';
+import { daysBetween } from './dates.mjs';
+import { evaluateRun, readJsonl } from './run-store.mjs';
+import { compareLeads, reachFor, scoreLead } from './score.mjs';
+
+/** @typedef {import('./types.mjs').Criteria} Criteria */
+/** @typedef {import('./types.mjs').CheckResult} CheckResult */
+/** @typedef {import('./types.mjs').VisualRecord} VisualRecord */
+
+const COLUMNS = [
+  'rank',
+  'handle',
+  'url',
+  'status',
+  'agent_judged',
+  'score',
+  'followers',
+  'last_post',
+  'days_since_post',
+  'link_kinds',
+  'bio_link',
+  'emails',
+  'phones',
+  'bio',
+  'nice_met',
+  'visual_score',
+  'visual_note',
+  'checks',
+];
+
+/** @param {CheckResult} r */
+const verdict = (r) => (r.pass === true ? 'pass' : r.pass === false ? 'fail' : 'unknown');
+
+/**
+ * Writes leads.csv, leads.md and links.txt into the run folder.
+ * @param {string} runDir
+ * @param {Criteria} criteria
+ * @param {string} today
+ */
+export function exportRun(runDir, criteria, today) {
+  /** @type {Map<string, VisualRecord>} */
+  const visuals = new Map();
+  for (const v of /** @type {VisualRecord[]} */ (readJsonl(path.join(runDir, 'visual.jsonl')))) {
+    visuals.set(v.handle, v);
+  }
+
+  const evaluated = evaluateRun(runDir, criteria, today).map(({ handle, profile, evaluation }) => {
+    const visual = visuals.get(handle) ?? null;
+    const score = scoreLead(
+      {
+        lastPostDate: profile.lastPostDate,
+        reach: reachFor(evaluation, profile.followers),
+        niceMet: evaluation.niceMet,
+        niceTotal: evaluation.niceTotal,
+        visualScore: visual?.score ?? null,
+      },
+      today,
+    );
+    return { handle, profile, evaluation, visual, score, lastPostDate: profile.lastPostDate };
+  });
+
+  /** @param {string} status */
+  const byStatus = (status) =>
+    evaluated.filter((e) => e.evaluation.status === status).sort(compareLeads);
+  const qualified = byStatus('qualified');
+  const unknown = byStatus('unknown');
+  const listed = [...qualified, ...unknown];
+
+  const rows = listed.map((e, i) => ({
+    rank: i + 1,
+    handle: e.handle,
+    url: e.profile.url,
+    status: e.evaluation.status,
+    agent_judged: e.evaluation.agentJudged ? 'yes' : 'no',
+    score: e.score,
+    followers: e.profile.followers,
+    last_post: e.profile.lastPostDate,
+    days_since_post:
+      e.profile.lastPostDate === null ? null : daysBetween(e.profile.lastPostDate, today),
+    link_kinds: e.evaluation.linkKinds,
+    bio_link: e.profile.bioLinks,
+    emails: e.evaluation.contacts.emails,
+    phones: e.evaluation.contacts.phones,
+    bio: e.profile.bio,
+    nice_met:
+      e.evaluation.niceTotal > 0 ? `${e.evaluation.niceMet} of ${e.evaluation.niceTotal}` : '',
+    visual_score: e.visual?.score ?? null,
+    visual_note: e.visual?.note ?? null,
+    checks: e.evaluation.results
+      .map((r) => `${r.label}: ${verdict(r)} (${r.evidence})`)
+      .join(' | '),
+  }));
+
+  const counts = {
+    visited: evaluated.length,
+    qualified: qualified.length,
+    unknown: unknown.length,
+    rejected: byStatus('rejected').length,
+    unavailable: byStatus('unavailable').length,
+  };
+
+  const csv = path.join(runDir, 'leads.csv');
+  const markdown = path.join(runDir, 'leads.md');
+  const links = path.join(runDir, 'links.txt');
+  writeFileSync(csv, toCsv(rows, COLUMNS));
+  writeFileSync(links, qualified.map((e) => `${e.profile.url}\n`).join(''));
+  writeFileSync(
+    markdown,
+    renderMarkdown(runDir, criteria, counts, qualified, unknown, byStatus('unavailable')),
+  );
+  return { csv, markdown, links, counts };
+}
+
+/**
+ * @param {string} runDir
+ * @param {Criteria} criteria
+ * @param {Record<string, number>} counts
+ * @param {any[]} qualified
+ * @param {any[]} unknown
+ * @param {any[]} unavailable
+ */
+function renderMarkdown(runDir, criteria, counts, qualified, unknown, unavailable) {
+  const lines = [`# Leads: ${path.basename(runDir)}`, ''];
+  lines.push(
+    `Request: ${criteria.request ?? criteria.subject}. Visited ${counts.visited}: ` +
+      `${counts.qualified} qualified, ${counts.unknown} need a manual look, ` +
+      `${counts.rejected} rejected, ${counts.unavailable} could not be read.`,
+    '',
+  );
+
+  if (qualified.length > 0) {
+    lines.push('| # | Account | Score | Followers | Last post | Agent judged | Evidence |');
+    lines.push('|---|---|---|---|---|---|---|');
+    qualified.forEach((e, i) => {
+      const firstPass = e.evaluation.results.find(
+        (/** @type {CheckResult} */ r) => r.level === 'must' && r.pass === true,
+      );
+      const evidence = (firstPass?.evidence ?? '').replace(/\|/g, '/').replace(/\s+/g, ' ');
+      lines.push(
+        `| ${i + 1} | [@${e.handle}](${e.profile.url}) | ${e.score} | ` +
+          `${e.profile.followers ?? '?'} | ${e.profile.lastPostDate ?? '?'} | ` +
+          `${e.evaluation.agentJudged ? 'yes' : 'no'} | ${evidence} |`,
+      );
+    });
+    lines.push('');
+  } else {
+    lines.push('No account met every must check.', '');
+  }
+
+  if (unknown.length > 0) {
+    lines.push('## Needs a manual look', '');
+    for (const e of unknown) {
+      const open = e.evaluation.results
+        .filter((/** @type {CheckResult} */ r) => r.level === 'must' && r.pass === null)
+        .map((/** @type {CheckResult} */ r) => r.label)
+        .join(', ');
+      lines.push(`- [@${e.handle}](${e.profile.url}): could not confirm ${open}`);
+    }
+    lines.push('');
+  }
+
+  if (unavailable.length > 0) {
+    lines.push('## Could not be read', '');
+    for (const e of unavailable) lines.push(`- @${e.handle}`);
+    lines.push('');
+  }
+
+  if (qualified.length > 0) {
+    lines.push('## Links to copy', '', '```');
+    lines.push(qualified.map((e) => e.profile.url).join(', '));
+    lines.push('```', '');
+  }
+  return lines.join('\n');
+}
