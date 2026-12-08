@@ -1,0 +1,5 @@
+node_modules/
+mainstreetscout-runs/
+test-results/
+playwright-report/
+.superpowers/
