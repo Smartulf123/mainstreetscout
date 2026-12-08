@@ -8,6 +8,7 @@ import { parseCount } from './numbers.mjs';
 /** @typedef {import('./types.mjs').Post} Post */
 
 const FOLLOWERS = /^([\d.,\s  ]+[KkMm]?)\s+Followers/;
+const POSTS = /(\d[\d.,   ]*[KkMm]?)\s+Posts\b/;
 const BIO = /on Instagram:\s*"([\s\S]*)"\s*$/;
 const META_HANDLE = /\(@([a-z0-9._]{1,30})\)/i;
 
@@ -33,6 +34,7 @@ export function buildProfileRecord(raw, fetchedAt, source = 'playwright') {
     fetchedAt,
     status: raw.loginWall ? 'blocked' : raw.unavailable ? 'unavailable' : 'ok',
     followers: parseCount(FOLLOWERS.exec(meta)?.[1]?.trim()),
+    postCount: parseCount(POSTS.exec(meta)?.[1]?.trim()),
     bio: BIO.exec(meta)?.[1]?.trim() ?? '',
     bioLinks: raw.bioLinks ?? [],
     posts,

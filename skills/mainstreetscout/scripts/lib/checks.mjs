@@ -110,6 +110,7 @@ function runScriptCheck(check, profile, sources, contacts, kinds, today) {
       return { pass, evidence: `${profile.followers.toLocaleString('en-US')} followers` };
     }
     case 'active': {
+      if (profile.postCount === 0) return { pass: false, evidence: 'the account has no posts' };
       if (profile.lastPostDate === null) return { pass: null, evidence: 'no dated posts found' };
       const age = daysBetween(profile.lastPostDate, today);
       return {

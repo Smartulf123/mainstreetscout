@@ -47,3 +47,21 @@ it('marks unavailable and blocked profiles without throwing', () => {
 it('records the source when a provider supplied the data', () => {
   expect(buildProfileRecord(load('ok.json'), 'x', 'apify').source).toBe('apify');
 });
+
+/** @param {string} metaDescription */
+const rawWith = (metaDescription) => ({
+  url: '',
+  title: '',
+  metaDescription,
+  bioLinks: [],
+  posts: [],
+  unavailable: false,
+  loginWall: false,
+});
+
+it('reads the post count from the meta description', () => {
+  expect(buildProfileRecord(load('ok.json'), 'x').postCount).toBeGreaterThan(0);
+  const meta = '1,204 Followers, 10 Following, 0 Posts - Example (@example_empty) on Instagram: ""';
+  expect(buildProfileRecord(rawWith(meta), 'x').postCount).toBe(0);
+  expect(buildProfileRecord(rawWith(''), 'x').postCount).toBeNull();
+});

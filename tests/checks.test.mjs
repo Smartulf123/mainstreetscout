@@ -149,3 +149,26 @@ it('ignores instructions written in a bio', () => {
   );
   expect(e.status).toBe('rejected');
 });
+
+it('fails an active check for an account with zero posts', () => {
+  const empty = buildProfileRecord(
+    {
+      url: 'https://www.instagram.com/example_empty/',
+      title: '',
+      metaDescription:
+        '8 Followers, 0 Following, 0 Posts - Example (@example_empty) on Instagram: ""',
+      bioLinks: [],
+      posts: [],
+      unavailable: false,
+      loginWall: false,
+    },
+    '2026-12-08T10:00:00Z',
+  );
+  const e = evaluateChecks(
+    empty,
+    criteria([{ id: 'a', type: 'active', level: 'must', label: 'x', days: 60 }]),
+    today,
+  );
+  expect(e.status).toBe('rejected');
+  expect(e.results[0]).toMatchObject({ pass: false, evidence: 'the account has no posts' });
+});

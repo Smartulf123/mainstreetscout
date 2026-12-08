@@ -22,7 +22,7 @@
  * @typedef {{ url: string, date: string | null, caption: string }} Post
  *
  * @typedef {{ handle: string, url: string, source: string, fetchedAt: string,
- *   status: 'ok' | 'unavailable' | 'blocked', followers: number | null, bio: string,
+ *   status: 'ok' | 'unavailable' | 'blocked', followers: number | null, postCount: number | null, bio: string,
  *   bioLinks: string[], posts: Post[], lastPostDate: string | null }} ProfileRecord
  *
  * @typedef {{ handle: string, check: string, pass: boolean | null, evidence: string }} Judgement
