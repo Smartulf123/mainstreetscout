@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Plain-language lead finder for small local businesses on Instagram.",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "plugins": [
     {
@@ -14,7 +14,7 @@
       "source": "./",
       "description": "Plain-language lead finder for small local businesses on Instagram.",
       "category": "productivity",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ]
 }

@@ -7,7 +7,7 @@ const json = (file) => JSON.parse(readFileSync(file, 'utf8'));
 
 it('keeps versions in sync across package.json, plugin.json and marketplace.json', () => {
   const v = json('package.json').version;
-  expect(v).toBe('0.1.0');
+  expect(v).toBe('0.2.0');
   expect(json('.claude-plugin/plugin.json').version).toBe(v);
   expect(json('.claude-plugin/marketplace.json').plugins[0].version).toBe(v);
 });

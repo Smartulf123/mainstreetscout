@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - Optional memory between runs: Claude asks at the start of each run. With memory on, listed leads go into `remembered-leads.md` with a status and note you can edit, and later runs skip them.
 
