@@ -55,6 +55,9 @@ export function validateCriteria(input) {
     errors.push('limit must be between 1 and 100');
   }
 
+  const remember = raw.remember === undefined ? false : raw.remember;
+  if (typeof remember !== 'boolean') errors.push('remember must be true or false');
+
   if (errors.length > 0) return { ok: false, errors };
 
   const exclude = isObject(raw.exclude) ? raw.exclude : {};
@@ -78,6 +81,7 @@ export function validateCriteria(input) {
       checks: /** @type {Check[]} */ (checks),
       exclude: { handles, crmCsv: nonEmptyString(exclude.crmCsv) ? exclude.crmCsv : null },
       limit,
+      remember: remember === true,
     },
   };
 }

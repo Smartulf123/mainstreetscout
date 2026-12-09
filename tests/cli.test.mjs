@@ -119,3 +119,16 @@ it('reports a missing run folder and an unknown command', () => {
   );
   expect(JSON.parse(mssRaw('dance').stdout).error.code).toBe('usage');
 });
+
+it('reports memory in mss criteria and skips remembered leads', () => {
+  const crit = JSON.parse(readFileSync(path.join(runDir, 'criteria.json'), 'utf8'));
+  writeFileSync(path.join(runDir, 'criteria.json'), JSON.stringify({ ...crit, remember: true }));
+  writeFileSync(
+    path.join(tmp, 'remembered-leads.md'),
+    '| Account | Status |\n|---|---|\n| @old_lead | contacted | 2026-12-01 | r | |\n',
+  );
+  expect(mss('criteria', runDir).memory).toEqual({ on: true, remembered: 1 });
+  expect(
+    mss('candidate', runDir, '--url', 'https://www.instagram.com/old_lead/', '--query', 'q'),
+  ).toMatchObject({ added: false, reason: 'remembered' });
+});

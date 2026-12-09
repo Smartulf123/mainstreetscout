@@ -6,6 +6,7 @@ import { parseArgs } from 'node:util';
 import { validateCriteria } from './lib/criteria.mjs';
 import { exportRun } from './lib/export.mjs';
 import { loadHintPacks, suggestHints } from './lib/hints.mjs';
+import { readMemory } from './lib/memory.mjs';
 import { buildProfileRecord } from './lib/profile.mjs';
 import { buildSearchQueries } from './lib/queries.mjs';
 import {
@@ -120,6 +121,10 @@ export function run(argv) {
         criteria,
         queries: buildSearchQueries(criteria),
         hints: suggestHints(criteria, loadHintPacks()),
+        memory: {
+          on: criteria.remember,
+          remembered: readMemory(path.dirname(runDir)).size,
+        },
       };
     }
     case 'candidate': {

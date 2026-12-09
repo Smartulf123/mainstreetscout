@@ -3,6 +3,7 @@ import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { toCsv } from './csv.mjs';
 import { daysBetween } from './dates.mjs';
+import { MEMORY_FILE, rememberLeads } from './memory.mjs';
 import { evaluateRun, readJsonl } from './run-store.mjs';
 import { compareLeads, reachFor, scoreLead } from './score.mjs';
 
@@ -107,11 +108,23 @@ export function exportRun(runDir, criteria, today) {
   const links = path.join(runDir, 'links.txt');
   writeFileSync(csv, toCsv(rows, COLUMNS));
   writeFileSync(links, qualified.map((e) => `${e.profile.url}\n`).join(''));
-  writeFileSync(
-    markdown,
-    renderMarkdown(runDir, criteria, counts, qualified, unknown, byStatus('unavailable')),
-  );
-  return { csv, markdown, links, counts };
+  const memory = criteria.remember
+    ? rememberLeads(
+        path.dirname(runDir),
+        path.basename(runDir),
+        listed.map((e) => e.handle),
+        today,
+      )
+    : null;
+  let text = renderMarkdown(runDir, criteria, counts, qualified, unknown, byStatus('unavailable'));
+  if (memory) {
+    const leads = memory.added === 1 ? 'lead was' : 'leads were';
+    text +=
+      `\nMemory is on: ${memory.added} new ${leads} added to ${MEMORY_FILE} ` +
+      `(${memory.total} in total). Later runs with memory on skip them.\n`;
+  }
+  writeFileSync(markdown, text);
+  return { csv, markdown, links, counts, memory };
 }
 
 /**

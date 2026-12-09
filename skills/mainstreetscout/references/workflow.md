@@ -12,9 +12,12 @@ The procedure for one run, stage by stage. `mss` below means `node <this skill's
    > I'll look for pottery studios that run classes, in Oslo.
    > Must: under 10,000 followers; posted in the last 90 days; no own website; runs classes people can join (I'll judge this from the profile).
    > Nice to have: mentions sign-up or payment by message; public email or phone.
-   > I'll stop at 25 matches. Shall I start?
+   > I'll stop at 25 matches.
+   > Do you want me to remember the leads from this run, so later searches skip them? (12 leads are remembered from earlier runs.)
+   > Shall I start?
 
 5. Wait for a yes. Apply any changes the user asks for and repeat steps 3 and 4.
+6. Memory is the user's choice for each run. Ask every time and leave out the remembered count when `memory.remembered` is 0. On a yes, set `"remember": true` in `criteria.json` and run `mss criteria` again. With memory on, `mss candidate` returns `remembered` for accounts the user was already shown; treat them like excluded accounts. If the user wants to see a remembered account again, tell them to delete its row in `remembered-leads.md`.
 
 ## 2. Hints
 
@@ -65,3 +68,4 @@ Only for leads whose `mss profile` status is `qualified` or `unknown`:
 3. Give the full paths of the three files.
 4. Point out leads marked "agent judged": a person should look at those before reaching out.
 5. If there is a "Needs a manual look" section, say what is missing for those leads.
+6. With memory on, `mss export` adds this run's listed leads to `remembered-leads.md` and returns `memory.added`. Tell the user how many were added, give the file path, and mention they can mark a lead as contacted, replied or not a fit in the status column.

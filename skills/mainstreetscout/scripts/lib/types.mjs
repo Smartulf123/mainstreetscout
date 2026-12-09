@@ -11,7 +11,7 @@
  *
  * @typedef {{ version: 2, request?: string, subject: string, location: Location | null,
  *   languages: string[], searchTerms: string[], checks: Check[],
- *   exclude: { handles: string[], crmCsv: string | null }, limit: number }} Criteria
+ *   exclude: { handles: string[], crmCsv: string | null }, limit: number, remember: boolean }} Criteria
  *
  * @typedef {{ lang: string, name: string, countries: string[],
  *   groups: Record<string, { label: string, phrases: string[] }> }} HintPack

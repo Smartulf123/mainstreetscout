@@ -96,3 +96,12 @@ it.each([
   expect(r.ok).toBe(false);
   expect(!r.ok && r.errors).toContain(message);
 });
+
+it('keeps memory off unless the user turns it on', () => {
+  const off = validateCriteria({ version: 2, subject: 'x' });
+  expect(off.ok && off.criteria.remember).toBe(false);
+  const on = validateCriteria({ version: 2, subject: 'x', remember: true });
+  expect(on.ok && on.criteria.remember).toBe(true);
+  const bad = validateCriteria({ version: 2, subject: 'x', remember: 'yes' });
+  expect(bad.ok ? [] : bad.errors).toEqual(['remember must be true or false']);
+});

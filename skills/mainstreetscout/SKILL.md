@@ -23,7 +23,7 @@ Every command prints one JSON object. `{"ok": false, ...}` means it refused; rea
 
 Read `references/workflow.md` before the first run. In short:
 
-1. **Criteria.** `mss init --slug <short-name>` creates a run folder. Write `criteria.json` into it from the user's request, following `references/criteria.md`. Run `mss criteria <runDir>`, then show the user the checks in plain words, grouped as "must" and "nice to have", and wait for a yes.
+1. **Criteria.** `mss init --slug <short-name>` creates a run folder. Write `criteria.json` into it from the user's request, following `references/criteria.md`. Run `mss criteria <runDir>`, then show the user the checks in plain words, grouped as "must" and "nice to have", and wait for a yes. In the same message, ask whether to remember the leads from this run so later runs skip them (`"remember": true`); say how many are already remembered if `memory.remembered` is above 0. Memory stays off unless the user says yes.
 2. **Hints.** If `mss criteria` returned `hints`, offer each group in one line and let the user add the phrases as search words, as a nice-to-have check, or skip them. Never add hints without asking.
 3. **Discovery.** Run every query from `mss criteria` through web search. Pass every Instagram URL to `mss candidate <runDir> --url <url> --query <query> --snippet <result text>`.
 4. **Profiles.** Loop on `mss next <runDir>`. Open each profile logged out, wait the `waitSeconds` it gives you, run the snippet in `scripts/extract-profile.js` with `browser_evaluate`, save the result as `<runDir>/raw/<handle>.json`, then run `mss profile <runDir> --raw <that file>`.
@@ -49,7 +49,7 @@ Make no assumption about the user's industry, country or how a business takes cu
 
 ## Where things land
 
-Each run is a folder under `mainstreetscout-runs/` in the working directory: `criteria.json`, `candidates.jsonl`, `raw/`, `profiles.jsonl`, `judgements.jsonl`, `visual.jsonl`, and after export `leads.csv`, `leads.md` and `links.txt`.
+Each run is a folder under `mainstreetscout-runs/` in the working directory: `criteria.json`, `candidates.jsonl`, `raw/`, `profiles.jsonl`, `judgements.jsonl`, `visual.jsonl`, and after export `leads.csv`, `leads.md` and `links.txt`. Runs with memory on also share `mainstreetscout-runs/remembered-leads.md`, a table of every lead the user has been shown, with a status and a note the user can edit.
 
 ## Reference files
 

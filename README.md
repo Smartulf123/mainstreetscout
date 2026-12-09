@@ -82,13 +82,24 @@ Each run gets its own folder under `mainstreetscout-runs/` in your working direc
 
 Nothing leaves your machine except the searches and the page visits.
 
+## Remembering leads between runs
+
+At the start of each run, Claude asks whether to remember the leads from that run. It is off unless you say yes. With memory on:
+
+- Every lead you are shown (qualified or needing a manual look) is added to `mainstreetscout-runs/remembered-leads.md`.
+- Later runs with memory on skip those accounts, so you never get the same lead twice.
+- The file is a plain table. Change the status column to `contacted`, `replied` or `not a fit`, and write anything in the note column. Your edits are kept.
+- Delete a row to see that account in future runs again.
+
+Accounts that were rejected are not remembered, because an account that failed one search may fit the next.
+
 ## Optional providers
 
 If you already have Firecrawl, Bright Data or Apify connected in Claude Code, the skill can use them for discovery or for reading profiles, for example when Instagram keeps showing a login wall. It never asks you to sign up for one. See `skills/mainstreetscout/references/providers.md`.
 
 ## Removing someone from a list
 
-If a person asks to be removed, delete the lines with their handle from every `.jsonl` file in the run folder and from `leads.csv`, `leads.md` and `links.txt`, and delete `raw/<handle>.json`. To keep them out of later runs, add the handle to `exclude.handles` in your criteria or to the CRM CSV you exclude.
+If a person asks to be removed, delete the lines with their handle from every `.jsonl` file in the run folder and from `leads.csv`, `leads.md` and `links.txt`, and delete `raw/<handle>.json`. If you use memory, delete their row in `remembered-leads.md` as well. To keep them out of later runs, add the handle to `exclude.handles` in your criteria or to the CRM CSV you exclude.
 
 ## Responsible use
 

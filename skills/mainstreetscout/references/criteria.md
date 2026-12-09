@@ -15,6 +15,7 @@ The user describes what they want. Your job is to write that down as a file the 
 | `checks` | The conditions, each `must` or `nice`. See below. |
 | `exclude` | `{ "handles": ["@known"], "crmCsv": "crm-export.csv" }` to skip accounts the user already knows. A relative CSV path is read from the folder that holds the run folders. |
 | `limit` | How many qualified leads to stop at. Default 25, at most 100. |
+| `remember` | `true` when the user wants this run's leads remembered and earlier remembered leads skipped. Default `false`. Ask; never turn it on by yourself. |
 
 ## Choosing a check type
 

@@ -16,7 +16,8 @@ Many small businesses are run by one person, so a business account can still be 
 
 - Keep only what you need to contact the business: the public profile information the skill collects.
 - The run folder is the only copy. It stays on your machine unless you move it.
-- If someone asks to be removed, delete their lines from the run's files. The README explains how.
+- If someone asks to be removed, delete their lines from the run's files and from `remembered-leads.md`. The README explains how.
+- Memory is off unless you turn it on. If you use it, `remembered-leads.md` keeps a list of businesses across runs; delete rows you no longer need.
 - Check what your local law says about contacting businesses you found this way, especially sole traders.
 
 ## No automated messages

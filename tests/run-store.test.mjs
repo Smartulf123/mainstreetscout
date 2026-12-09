@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { beforeEach, expect, it } from 'vitest';
 import { validateCriteria } from '../skills/mainstreetscout/scripts/lib/criteria.mjs';
+import { rememberLeads } from '../skills/mainstreetscout/scripts/lib/memory.mjs';
 import {
   addCandidate,
   appendJsonl,
@@ -162,4 +163,15 @@ it('reads bare handles from an Instagram column and URLs in the exclusion list',
   expect(excluded.has('urlhandle')).toBe(true);
   expect(excluded.has('mudder')).toBe(false);
   expect(excluded.has('met 2026')).toBe(false);
+});
+
+it('skips remembered leads only when memory is on', () => {
+  rememberLeads(tmp, 'older-run', ['known_lead'], '2026-12-01');
+  const url = 'https://www.instagram.com/known_lead/';
+  expect(addCandidate(run, criteria({ remember: true }), { url, query: 'q' })).toEqual({
+    added: false,
+    handle: 'known_lead',
+    reason: 'remembered',
+  });
+  expect(addCandidate(run, crit, { url, query: 'q' }).added).toBe(true);
 });

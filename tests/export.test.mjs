@@ -1,11 +1,12 @@
 // @ts-check
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { beforeEach, expect, it } from 'vitest';
 import { validateCriteria } from '../skills/mainstreetscout/scripts/lib/criteria.mjs';
 import { parseCsv } from '../skills/mainstreetscout/scripts/lib/csv.mjs';
 import { exportRun } from '../skills/mainstreetscout/scripts/lib/export.mjs';
+import { MEMORY_FILE, readMemory } from '../skills/mainstreetscout/scripts/lib/memory.mjs';
 import {
   appendJsonl,
   createRun,
@@ -118,4 +119,14 @@ it('does not double the full stop after a request that already ends with one', (
   const out = exportRun(seededRun, { ...crit, request: 'Pottery classes in Oslo.' }, today);
   const md = readFileSync(out.markdown, 'utf8');
   expect(md).toContain('Request: Pottery classes in Oslo. Visited');
+});
+
+it('remembers the listed leads when memory is on, and only then', () => {
+  const base = path.dirname(seededRun);
+  exportRun(seededRun, crit, today);
+  expect(existsSync(path.join(base, MEMORY_FILE))).toBe(false);
+  const out = exportRun(seededRun, { ...crit, remember: true }, today);
+  expect([...readMemory(base).keys()].sort()).toEqual(['lead_maybe', 'lead_one', 'lead_two']);
+  expect(out.memory).toMatchObject({ added: 3, total: 3 });
+  expect(readFileSync(out.markdown, 'utf8')).toContain('remembered-leads.md');
 });

@@ -4,6 +4,7 @@ import path from 'node:path';
 import { evaluateChecks } from './checks.mjs';
 import { parseCsv } from './csv.mjs';
 import { normalizeInstagramUrl } from './instagram-url.mjs';
+import { readMemory } from './memory.mjs';
 
 /** @typedef {import('./types.mjs').Criteria} Criteria */
 /** @typedef {import('./types.mjs').Evaluation} Evaluation */
@@ -88,7 +89,7 @@ export function loadExcludedHandles(criteria, runDir) {
  * @param {Criteria} criteria
  * @param {{ url: string, query: string, snippet?: string }} input
  * @returns {{ added: boolean, handle: string | null,
- *   reason?: 'duplicate' | 'excluded' | 'needs-handle' | 'not-instagram' }}
+ *   reason?: 'duplicate' | 'excluded' | 'remembered' | 'needs-handle' | 'not-instagram' }}
  */
 export function addCandidate(runDir, criteria, input) {
   const parsed = normalizeInstagramUrl(input.url);
@@ -97,6 +98,9 @@ export function addCandidate(runDir, criteria, input) {
   const handle = parsed.handle;
   if (loadExcludedHandles(criteria, runDir).has(handle)) {
     return { added: false, handle, reason: 'excluded' };
+  }
+  if (criteria.remember && readMemory(path.dirname(runDir)).has(handle)) {
+    return { added: false, handle, reason: 'remembered' };
   }
 
   /** @type {CandidateHit[]} */
