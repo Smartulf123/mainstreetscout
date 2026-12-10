@@ -16,6 +16,7 @@ The user describes what they want. Your job is to write that down as a file the 
 | `exclude` | `{ "handles": ["@known"], "crmCsv": "crm-export.csv" }` to skip accounts the user already knows. A relative CSV path is read from the folder that holds the run folders. |
 | `limit` | How many qualified leads to stop at. Default 25, at most 100. |
 | `remember` | `true` when the user wants this run's leads remembered and earlier remembered leads skipped. Default `false`. Ask; never turn it on by yourself. |
+| `signals` | Optional. Extra columns for the export, each off unless set to `true`: `reels`, `cadence`, `ratings`, `contentGap`. Leave the field out for the usual output. See "Optional signals" below. |
 
 ## Choosing a check type
 
@@ -47,6 +48,23 @@ One yes-or-no question about something visible on the profile. Good: "Does this 
 - No subject ("find me some leads"): ask what kind of accounts and where. Do not search.
 - No place: search anywhere and say so. Ask only if the subject makes no sense without one.
 - No conditions at all: run with no checks and say that every account found will count as qualified.
+
+## Optional signals
+
+Only add `signals` when the user or a preset asks for them. None of them changes which leads qualify, their order, or the 0 to 100 score; they only add columns at the end of `leads.csv` and an "Extra signals" list in `leads.md`.
+
+| Signal | Column(s) | Where it comes from |
+|---|---|---|
+| `reels` | `reels_in_grid`, such as `3 of 12` | Grid links in `raw/<handle>.json` that point to `/reel/`. Pinned posts count. Blank when the raw file is missing. |
+| `cadence` | `median_gap_days`, `longest_gap_days` | Days between the dated grid posts. The median is the usual rhythm; one long gap is often a pinned old post. Blank with fewer than two dated posts. |
+| `ratings` | `need`, `pay`, `fit`, `rating_note` | 1 to 5, given by the agent with `mss rate` (see `workflow.md`). |
+| `contentGap` | `content_gap`, `rating_note` | 1 to 5 with `mss rate --gap`: 5 means a clearly real brand whose own photos and videos are weak. It is separate from the visual score, which stays as it is. |
+
+## Saved presets
+
+`presets/` in this skill's folder holds ready-made criteria files. To use one, copy it to `<runDir>/criteria.json`, change `request`, `location`, `languages` and `searchTerms` to fit what the user asked, and show it to the user as usual before searching.
+
+- `presets/small-product-brands.json`: small product brands (beauty, supplements, home goods). Must: 1,000 to 20,000 followers, posted in the last 60 days, a bio link that can lead to a shop, and a judged check that it is an independent brand selling its own physical products. Nice to have: a judged check that the link is a shop. It is not a must because bio links are not opened, so Claude often cannot tell from the bio and grid alone; those leads would all land in "needs a manual look". All four signals are on. Own-domain stores are classed `own-site` by the link check, which is why the shop itself is judged.
 
 ## Worked examples
 

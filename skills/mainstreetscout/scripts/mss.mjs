@@ -18,6 +18,7 @@ import {
   readJsonl,
   recordJudgement,
 } from './lib/run-store.mjs';
+import { RATING_FIELDS } from './lib/signals.mjs';
 
 /** @typedef {import('./lib/types.mjs').Criteria} Criteria */
 
@@ -35,7 +36,7 @@ class CliError extends Error {
 }
 
 const USAGE =
-  'usage: mss <init|criteria|candidate|next|profile|judge|visual|export|status> [runDir] [options]';
+  'usage: mss <init|criteria|candidate|next|profile|judge|visual|rate|export|status> [runDir] [options]';
 
 function localToday() {
   const now = new Date();
@@ -103,6 +104,10 @@ export function run(argv) {
       score: { type: 'string' },
       note: { type: 'string' },
       today: { type: 'string' },
+      need: { type: 'string' },
+      pay: { type: 'string' },
+      fit: { type: 'string' },
+      gap: { type: 'string' },
     },
   });
   const [command, runArg] = positionals;
@@ -201,6 +206,36 @@ export function run(argv) {
         score,
         note: values.note ?? '',
       });
+      return {};
+    }
+    case 'rate': {
+      // Optional: only shown in the export when criteria.json turns on signals.ratings or
+      // signals.contentGap. Never changes the 0 to 100 score.
+      const runDir = requireRun(runArg);
+      const handle = (values.handle ?? '').trim().replace(/^@/, '').toLowerCase();
+      if (handle === '') throw new CliError('usage', 'rate needs --handle');
+      const known = readJsonl(path.join(runDir, 'profiles.jsonl')).some((p) => p.handle === handle);
+      if (!known) throw new CliError('unknown-handle', `no profile recorded for ${handle}`);
+      /** @type {Record<string, string | number>} */
+      const record = { handle };
+      for (const field of RATING_FIELDS) {
+        const given = values[/** @type {'need' | 'pay' | 'fit' | 'gap'} */ (field)];
+        if (given === undefined) continue;
+        const n = Number(given);
+        if (!Number.isInteger(n) || n < 1 || n > 5) {
+          throw new CliError('invalid-score', `${field} must be a whole number from 1 to 5`);
+        }
+        record[field] = n;
+      }
+      if (Object.keys(record).length === 1) {
+        throw new CliError('usage', 'rate needs at least one of --need, --pay, --fit, --gap');
+      }
+      const note = values.note?.trim() ?? '';
+      if (note === '') {
+        throw new CliError('evidence-required', 'a rating needs --note with the reason');
+      }
+      record.note = note;
+      appendJsonl(path.join(runDir, 'ratings.jsonl'), record);
       return {};
     }
     case 'export': {

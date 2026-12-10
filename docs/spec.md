@@ -80,7 +80,7 @@ Not in v1: Facebook, logging in to Instagram, sending messages or emails, a host
 | 7 | Profile reading | A browser snippet run through `browser_evaluate` that returns the meta description, bio links and grid post image alt texts. Parsing happens in Node. |
 | 8 | Visual scoring and judged checks | The agent reads one cropped screenshot of the grid (`browser_take_screenshot`) plus the profile text. No image library. |
 | 9 | International | Optional JSON hint packs per language under `skills/mainstreetscout/hints/`. |
-| 10 | Data and output | A run folder per search with `criteria.json`, `candidates.jsonl` (with search result snippets), `raw/<handle>.json`, `profiles.jsonl`, `judgements.jsonl`, `visual.jsonl`, `leads.csv`, `leads.md`, `links.txt`. |
+| 10 | Data and output | A run folder per search with `criteria.json`, `candidates.jsonl` (with search result snippets), `raw/<handle>.json`, `profiles.jsonl`, `judgements.jsonl`, `visual.jsonl`, `ratings.jsonl` (only with optional signals), `leads.csv`, `leads.md`, `links.txt`. |
 | 11 | Tests | Vitest with saved fixtures. Playwright Test runs the browser snippet against saved HTML. skill-creator evals for skill behavior. |
 | 12 | Lint and format | Biome. |
 | 13 | CI | GitHub Actions: Biome, type check, Vitest, Playwright snippet test, SKILL.md frontmatter check. |

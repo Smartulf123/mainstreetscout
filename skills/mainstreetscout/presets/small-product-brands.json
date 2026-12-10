@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "request": "Small product brands (beauty, supplements, home goods) that sell online through a shop link, with 1,000 to 20,000 followers, active in the last 60 days.",
+  "subject": "small product brands selling their own products online",
+  "location": null,
+  "languages": ["en"],
+  "searchTerms": ["small batch skincare brand", "handmade candles shop", "supplement brand shop"],
+  "checks": [
+    {
+      "id": "followers",
+      "type": "followers",
+      "level": "must",
+      "label": "1,000 to 20,000 followers",
+      "min": 1000,
+      "max": 20000
+    },
+    {
+      "id": "active",
+      "type": "active",
+      "level": "must",
+      "label": "posted in the last 60 days",
+      "days": 60
+    },
+    {
+      "id": "has-link",
+      "type": "link",
+      "level": "must",
+      "label": "has a bio link that can lead to a shop",
+      "kinds": ["shop", "own-site", "link-page"]
+    },
+    {
+      "id": "shop-link",
+      "type": "judge",
+      "level": "nice",
+      "label": "bio link goes to a shop",
+      "question": "Does the bio link lead to a shop where this brand sells its own products (an own web store, Shopify, Etsy, or a link page with a shop button)?"
+    },
+    {
+      "id": "fit",
+      "type": "judge",
+      "level": "must",
+      "label": "independent brand with its own physical products",
+      "question": "Is this an independent brand selling its own physical products, with real product photos on the grid, and not a reseller, dropshipper, influencer, agency or large chain?"
+    }
+  ],
+  "limit": 25,
+  "signals": { "reels": true, "cadence": true, "ratings": true, "contentGap": true }
+}
