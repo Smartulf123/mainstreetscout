@@ -9,32 +9,8 @@ import { readJsonl } from './run-store.mjs';
 /** @typedef {import('./types.mjs').Signals} Signals */
 /** @typedef {import('./types.mjs').RatingRecord} RatingRecord */
 
-export const SIGNAL_KEYS = ['reels', 'cadence', 'ratings', 'contentGap'];
+export { SIGNAL_KEYS, validateSignals } from './signals-schema.mjs';
 export const RATING_FIELDS = ['need', 'pay', 'fit', 'gap'];
-
-/**
- * @param {unknown} input
- * @param {string[]} errors
- * @returns {Signals}
- */
-export function validateSignals(input, errors) {
-  /** @type {Signals} */
-  const signals = {};
-  if (typeof input !== 'object' || input === null || Array.isArray(input)) {
-    errors.push('signals must be an object such as { "reels": true }');
-    return signals;
-  }
-  for (const [key, value] of Object.entries(input)) {
-    if (!SIGNAL_KEYS.includes(key)) {
-      errors.push(`signals: unknown signal ${key} (use ${SIGNAL_KEYS.join(', ')})`);
-    } else if (typeof value !== 'boolean') {
-      errors.push(`signals.${key} must be true or false`);
-    } else {
-      signals[/** @type {keyof Signals} */ (key)] = value;
-    }
-  }
-  return signals;
-}
 
 /**
  * How many of the grid posts (at most 12, pinned ones included) are reels.
@@ -80,11 +56,17 @@ export function loadRatings(runDir) {
   const ratings = new Map();
   for (const r of /** @type {RatingRecord[]} */ (readJsonl(path.join(runDir, 'ratings.jsonl')))) {
     const merged = { ...(ratings.get(r.handle) ?? { handle: r.handle }) };
-    for (const field of [...RATING_FIELDS, 'note']) {
+    for (const field of RATING_FIELDS) {
       const value = /** @type {Record<string, unknown>} */ (r)[field];
       if (value !== undefined && value !== null && value !== '') {
         /** @type {Record<string, unknown>} */ (merged)[field] = value;
       }
+    }
+    // Each rating step gives its own reason; keep them all, once each.
+    const note = typeof r.note === 'string' ? r.note.trim() : '';
+    if (note !== '') {
+      const notes = merged.note ? merged.note.split('; ') : [];
+      if (!notes.includes(note)) merged.note = [...notes, note].join('; ');
     }
     ratings.set(r.handle, merged);
   }

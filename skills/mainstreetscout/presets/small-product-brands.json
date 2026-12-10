@@ -31,7 +31,7 @@
     {
       "id": "shop-link",
       "type": "judge",
-      "level": "must",
+      "level": "nice",
       "label": "bio link goes to a shop",
       "question": "Does the bio link lead to a shop where this brand sells its own products (an own web store, Shopify, Etsy, or a link page with a shop button)?"
     },

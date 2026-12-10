@@ -1,7 +1,7 @@
 // @ts-check
 import { normalizeInstagramUrl } from './instagram-url.mjs';
 import { LINK_KINDS } from './links.mjs';
-import { validateSignals } from './signals.mjs';
+import { validateSignals } from './signals-schema.mjs';
 
 /** @typedef {import('./types.mjs').Criteria} Criteria */
 /** @typedef {import('./types.mjs').Check} Check */

@@ -212,8 +212,10 @@ export function run(argv) {
       // Optional: only shown in the export when criteria.json turns on signals.ratings or
       // signals.contentGap. Never changes the 0 to 100 score.
       const runDir = requireRun(runArg);
-      const handle = values.handle?.trim() ?? '';
+      const handle = (values.handle ?? '').trim().replace(/^@/, '').toLowerCase();
       if (handle === '') throw new CliError('usage', 'rate needs --handle');
+      const known = readJsonl(path.join(runDir, 'profiles.jsonl')).some((p) => p.handle === handle);
+      if (!known) throw new CliError('unknown-handle', `no profile recorded for ${handle}`);
       /** @type {Record<string, string | number>} */
       const record = { handle };
       for (const field of RATING_FIELDS) {

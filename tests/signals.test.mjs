@@ -127,7 +127,12 @@ it('measures posting gaps with a median that a pinned old post cannot skew', () 
 it('merges ratings so a later partial rating keeps earlier fields', () => {
   appendJsonl(path.join(runDir, 'ratings.jsonl'), { handle: 'a', need: 2, note: 'first' });
   appendJsonl(path.join(runDir, 'ratings.jsonl'), { handle: 'a', pay: 4, note: 'second' });
-  expect(loadRatings(runDir).get('a')).toEqual({ handle: 'a', need: 2, pay: 4, note: 'second' });
+  expect(loadRatings(runDir).get('a')).toEqual({
+    handle: 'a',
+    need: 2,
+    pay: 4,
+    note: 'first; second',
+  });
 });
 
 it('adds the extra columns after the default ones, and the score does not move', () => {
@@ -223,4 +228,66 @@ it('ships a valid small product brands preset', () => {
   expect(r.criteria.checks[0]).toMatchObject({ min: 1000, max: 20000, level: 'must' });
   expect(r.criteria.checks[1]).toMatchObject({ days: 60, level: 'must' });
   expect(r.criteria.remember).toBe(false);
+});
+
+it('rate accepts @ and capitals, and refuses a handle that is not in the run', () => {
+  /** @param {string[]} args */
+  const mss = (...args) =>
+    JSON.parse(spawnSync('node', [SCRIPT, ...args], { encoding: 'utf8' }).stdout);
+  expect(
+    mss('rate', runDir, '--handle', '@Candle_Co', '--need', '4', '--note', 'flat photos'),
+  ).toEqual({
+    ok: true,
+  });
+  expect(loadRatings(runDir).get('candle_co')).toMatchObject({ need: 4 });
+  expect(
+    mss('rate', runDir, '--handle', 'nobody_here', '--need', '3', '--note', 'x').error.code,
+  ).toBe('unknown-handle');
+  expect(loadRatings(runDir).has('nobody_here')).toBe(false);
+});
+
+it('keeps the reason from every rating step, not only the last', () => {
+  appendJsonl(path.join(runDir, 'ratings.jsonl'), {
+    handle: 'candle_co',
+    need: 4,
+    note: 'real shop',
+  });
+  appendJsonl(path.join(runDir, 'ratings.jsonl'), {
+    handle: 'candle_co',
+    gap: 4,
+    note: 'phone snaps',
+  });
+  appendJsonl(path.join(runDir, 'ratings.jsonl'), {
+    handle: 'candle_co',
+    gap: 5,
+    note: 'phone snaps',
+  });
+  expect(loadRatings(runDir).get('candle_co')).toEqual({
+    handle: 'candle_co',
+    need: 4,
+    gap: 5,
+    note: 'real shop; phone snaps',
+  });
+});
+
+it('criteria.mjs and everything it imports stay free of Node-only modules', () => {
+  /** @param {string} file @param {Set<string>} seen */
+  const walk = (file, seen = new Set()) => {
+    if (seen.has(file)) return seen;
+    seen.add(file);
+    const text = readFileSync(file, 'utf8');
+    for (const [, spec] of text.matchAll(/^import [^;]*?from '([^']+)';/gms)) {
+      expect(spec.startsWith('node:'), `${file} imports ${spec}`).toBe(false);
+      if (spec.startsWith('.')) walk(path.join(path.dirname(file), spec), seen);
+    }
+    return seen;
+  };
+  walk('skills/mainstreetscout/scripts/lib/criteria.mjs');
+});
+
+it('the preset asks about the shop link as a nice to have, since bio links are not opened', () => {
+  const preset = JSON.parse(
+    readFileSync('skills/mainstreetscout/presets/small-product-brands.json', 'utf8'),
+  );
+  expect(preset.checks.find((/** @type {any} */ c) => c.id === 'shop-link').level).toBe('nice');
 });

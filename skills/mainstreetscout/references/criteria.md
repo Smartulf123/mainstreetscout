@@ -64,7 +64,7 @@ Only add `signals` when the user or a preset asks for them. None of them changes
 
 `presets/` in this skill's folder holds ready-made criteria files. To use one, copy it to `<runDir>/criteria.json`, change `request`, `location`, `languages` and `searchTerms` to fit what the user asked, and show it to the user as usual before searching.
 
-- `presets/small-product-brands.json`: small product brands (beauty, supplements, home goods). Must: 1,000 to 20,000 followers, posted in the last 60 days, a bio link that can lead to a shop, and two judged checks: the link really is a shop, and it is an independent brand selling its own physical products. All four signals are on. Own-domain stores are classed `own-site` by the link check, which is why the shop itself is judged.
+- `presets/small-product-brands.json`: small product brands (beauty, supplements, home goods). Must: 1,000 to 20,000 followers, posted in the last 60 days, a bio link that can lead to a shop, and a judged check that it is an independent brand selling its own physical products. Nice to have: a judged check that the link is a shop. It is not a must because bio links are not opened, so Claude often cannot tell from the bio and grid alone; those leads would all land in "needs a manual look". All four signals are on. Own-domain stores are classed `own-site` by the link check, which is why the shop itself is judged.
 
 ## Worked examples
 
