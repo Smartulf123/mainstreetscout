@@ -27,7 +27,7 @@ Read `references/workflow.md` before the first run. In short:
 2. **Hints.** If `mss criteria` returned `hints`, offer each group in one line and let the user add the phrases as search words, as a nice-to-have check, or skip them. Never add hints without asking.
 3. **Discovery.** Run every query from `mss criteria` through web search. Pass every Instagram URL to `mss candidate <runDir> --url <url> --query <query> --snippet <result text>`.
 4. **Profiles.** Loop on `mss next <runDir>`. Open each profile logged out, wait the `waitSeconds` it gives you, run the snippet in `scripts/extract-profile.js` with `browser_evaluate`, save the result as `<runDir>/raw/<handle>.json`, then run `mss profile <runDir> --raw <that file>`.
-5. **Judging and looks.** For leads that are not rejected or unavailable, take one screenshot of the profile grid. Answer each pending judge check with `mss judge` and record a 1 to 5 visual score with `mss visual`.
+5. **Judging and looks.** For leads that are not rejected or unavailable, take one screenshot of the profile grid. Answer each pending judge check with `mss judge` and record a 1 to 5 visual score with `mss visual`. If `criteria.json` turns on `signals.ratings` or `signals.contentGap`, also record them with `mss rate` as `references/workflow.md` describes.
 6. **Export.** `mss export <runDir>`. Show the user the markdown table and the link list, give the file paths, and point out leads marked "agent judged".
 
 `mss status <runDir>` shows where a run stands at any point.

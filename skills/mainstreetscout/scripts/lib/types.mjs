@@ -11,7 +11,11 @@
  *
  * @typedef {{ version: 2, request?: string, subject: string, location: Location | null,
  *   languages: string[], searchTerms: string[], checks: Check[],
- *   exclude: { handles: string[], crmCsv: string | null }, limit: number, remember: boolean }} Criteria
+ *   exclude: { handles: string[], crmCsv: string | null }, limit: number, remember: boolean,
+ *   signals?: Signals }} Criteria
+ *
+ * Optional extra columns; absent means today's output, unchanged.
+ * @typedef {{ reels?: boolean, cadence?: boolean, ratings?: boolean, contentGap?: boolean }} Signals
  *
  * @typedef {{ lang: string, name: string, countries: string[],
  *   groups: Record<string, { label: string, phrases: string[] }> }} HintPack
@@ -36,6 +40,9 @@
  *   contacts: { emails: string[], phones: string[] } }} Evaluation
  *
  * @typedef {{ handle: string, score: number, note: string }} VisualRecord
+ *
+ * @typedef {{ handle: string, need?: number, pay?: number, fit?: number, gap?: number,
+ *   note?: string }} RatingRecord
  */
 
 export {};

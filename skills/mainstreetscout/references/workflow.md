@@ -60,6 +60,9 @@ Only for leads whose `mss profile` status is `qualified` or `unknown`:
    Evidence is a short quote from the profile, or a concrete visual detail ("grid shows a dated class poster and students at wheels"). If you cannot tell, use `--pass unknown`; do not guess.
 3. Score how the grid looks from 1 to 5: how active, real and on-topic for the `subject` it seems. Record it with a one-line reason:
    `mss visual <runDir> --handle <handle> --score <1-5> --note "<reason>"`
+4. Only when `criteria.json` has `"signals"` with `ratings` or `contentGap` set to `true`: rate the lead from the same bio, snippets and screenshot, with a one-line reason:
+   `mss rate <runDir> --handle <handle> --need <1-5> --pay <1-5> --fit <1-5> --gap <1-5> --note "<reason>"`
+   Give only the flags whose signal is on (`--need`, `--pay`, `--fit` for `ratings`; `--gap` for `contentGap`). `need`: how much better content would help them. `pay`: signs they can pay, such as a working shop, prices, stockists or ads. `fit`: how well they match the `subject`. `gap`: 5 means a clearly real brand whose own photos and videos are weak, 1 means content that is already strong. These never change the score or the visual score.
 
 ## 6. Export
 

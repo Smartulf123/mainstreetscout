@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Optional `signals` in `criteria.json`, all off by default: `reels` (reels among the grid posts), `cadence` (median and longest gap between grid posts), `ratings` (agent-given 1 to 5 need, pay and fit) and `contentGap` (1 to 5 "real brand, weak content"). They add columns at the end of `leads.csv` and an "Extra signals" list in `leads.md`. Without `signals`, output is unchanged, and the 0 to 100 score never uses them.
+- `mss rate` records ratings into `ratings.jsonl`.
+- Preset `presets/small-product-brands.json`.
+
 ## 0.2.0
 
 - Optional memory between runs: Claude asks at the start of each run. With memory on, listed leads go into `remembered-leads.md` with a status and note you can edit, and later runs skip them.

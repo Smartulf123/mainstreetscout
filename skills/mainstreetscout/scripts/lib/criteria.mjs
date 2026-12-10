@@ -1,6 +1,7 @@
 // @ts-check
 import { normalizeInstagramUrl } from './instagram-url.mjs';
 import { LINK_KINDS } from './links.mjs';
+import { validateSignals } from './signals.mjs';
 
 /** @typedef {import('./types.mjs').Criteria} Criteria */
 /** @typedef {import('./types.mjs').Check} Check */
@@ -58,6 +59,9 @@ export function validateCriteria(input) {
   const remember = raw.remember === undefined ? false : raw.remember;
   if (typeof remember !== 'boolean') errors.push('remember must be true or false');
 
+  // Optional and off by default: without "signals" the criteria and the output stay as before.
+  const signals = raw.signals === undefined ? undefined : validateSignals(raw.signals, errors);
+
   if (errors.length > 0) return { ok: false, errors };
 
   const exclude = isObject(raw.exclude) ? raw.exclude : {};
@@ -82,6 +86,7 @@ export function validateCriteria(input) {
       exclude: { handles, crmCsv: nonEmptyString(exclude.crmCsv) ? exclude.crmCsv : null },
       limit,
       remember: remember === true,
+      ...(signals === undefined ? {} : { signals }),
     },
   };
 }

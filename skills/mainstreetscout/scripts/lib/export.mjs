@@ -6,6 +6,7 @@ import { daysBetween } from './dates.mjs';
 import { MEMORY_FILE, rememberLeads } from './memory.mjs';
 import { evaluateRun, readJsonl } from './run-store.mjs';
 import { compareLeads, reachFor, scoreLead } from './score.mjs';
+import { loadRatings, signalColumns, signalSummary, signalValues } from './signals.mjs';
 
 /** @typedef {import('./types.mjs').Criteria} Criteria */
 /** @typedef {import('./types.mjs').CheckResult} CheckResult */
@@ -70,6 +71,17 @@ export function exportRun(runDir, criteria, today) {
   const unknown = byStatus('unknown');
   const listed = [...qualified, ...unknown];
 
+  // Optional signals add columns after the usual ones; without them this is a no-op.
+  const signals = criteria.signals;
+  const ratings = signals ? loadRatings(runDir) : new Map();
+  /** @type {Map<string, Record<string, string | number | null>>} */
+  const extras = new Map();
+  if (signals) {
+    for (const e of listed) {
+      extras.set(e.handle, signalValues(signals, runDir, e.profile, ratings.get(e.handle)));
+    }
+  }
+
   const rows = listed.map((e, i) => ({
     rank: i + 1,
     handle: e.handle,
@@ -93,6 +105,7 @@ export function exportRun(runDir, criteria, today) {
     checks: e.evaluation.results
       .map((r) => `${r.label}: ${verdict(r)} (${r.evidence})`)
       .join(' | '),
+    ...(extras.get(e.handle) ?? {}),
   }));
 
   const counts = {
@@ -106,7 +119,7 @@ export function exportRun(runDir, criteria, today) {
   const csv = path.join(runDir, 'leads.csv');
   const markdown = path.join(runDir, 'leads.md');
   const links = path.join(runDir, 'links.txt');
-  writeFileSync(csv, toCsv(rows, COLUMNS));
+  writeFileSync(csv, toCsv(rows, [...COLUMNS, ...signalColumns(signals)]));
   writeFileSync(links, qualified.map((e) => `${e.profile.url}\n`).join(''));
   const memory = criteria.remember
     ? rememberLeads(
@@ -117,6 +130,12 @@ export function exportRun(runDir, criteria, today) {
       )
     : null;
   let text = renderMarkdown(runDir, criteria, counts, qualified, unknown, byStatus('unavailable'));
+  if (signals && signalColumns(signals).length > 0 && listed.length > 0) {
+    text += '\n## Extra signals\n\n';
+    for (const e of listed) {
+      text += `- @${e.handle}: ${signalSummary(extras.get(e.handle) ?? {})}\n`;
+    }
+  }
   if (memory) {
     const leads = memory.added === 1 ? 'lead was' : 'leads were';
     text +=
