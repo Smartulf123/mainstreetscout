@@ -29,7 +29,7 @@ Version 0.3.0, installed from GitHub on Windows with the two README commands, th
 
 Found, and fixed after this run: `leads.md` gave the follower count as the reason; an account that had not posted for over a year passed because nothing asked about activity; queries started with `site:`, which the search tool ignored; there was no setting for a visit cap; the first wait failed because no page was open; and many turns went on adding candidates one by one and searching saved files. Permission prompts were not tested.
 
-Same request again with the fixes, installed from a local copy, with the 90-day activity question answered yes. 10 visited, 6 qualified, 3 rejected for no post in 90 days, 1 could not be read. 99 turns and about 8 minutes in total. Still open: a follower count Instagram shows rounded, such as 20K, passes a 20,000 maximum although the real number may be higher.
+Same request again with the fixes, installed from a local copy, with the 90-day activity question answered yes. 10 visited, 6 qualified, 3 rejected for no post in 90 days, 1 could not be read. 99 turns and about 8 minutes in total. That run also let a count shown as 20K pass a 20,000 maximum. Fixed afterwards: a rounded count close to a limit now needs a manual look. Covered by unit tests, not re-run live.
 
 ## End-to-end run, 8 December 2026
 

@@ -23,7 +23,7 @@ The user describes what they want. Your job is to write that down as a file the 
 
 | The user says | Type | Example |
 |---|---|---|
-| "under 10k followers", "at least 500 followers" | `followers` | `{ "max": 10000 }` |
+| "under 10k followers", "at least 500 followers" | `followers` | `{ "max": 10000 }`; a rounded count such as "10K" close to the limit is left for a manual look |
 | "posted recently", "active in the last 3 months" | `active` | `{ "days": 90 }` |
 | "mentions workshops", "says wholesale" | `mentions` | `{ "anyOf": ["workshop", "workshops"] }`; `allOf` when every word must appear |
 | "no website", "links to a shop", "uses a booking page" | `link` | `{ "notKinds": ["own-site", "booking-platform"] }` or `{ "kinds": ["shop"] }` |

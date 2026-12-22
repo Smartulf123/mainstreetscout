@@ -1,7 +1,7 @@
 // @ts-check
 import { parseAltDate } from './dates.mjs';
 import { normalizeInstagramUrl } from './instagram-url.mjs';
-import { parseCount } from './numbers.mjs';
+import { countStep, parseCount } from './numbers.mjs';
 
 /** @typedef {import('./types.mjs').RawExtraction} RawExtraction */
 /** @typedef {import('./types.mjs').ProfileRecord} ProfileRecord */
@@ -27,13 +27,17 @@ export function buildProfileRecord(raw, fetchedAt, source = 'playwright') {
   // The grid can start with pinned posts, so the newest date anywhere wins.
   const lastPostDate = dates.length > 0 ? ([...dates].sort().at(-1) ?? null) : null;
 
+  const shownFollowers = FOLLOWERS.exec(meta)?.[1]?.trim();
+  const followersStep = countStep(shownFollowers);
+
   return {
     handle,
     url: handle ? `https://www.instagram.com/${handle}/` : raw.url,
     source,
     fetchedAt,
     status: raw.loginWall ? 'blocked' : raw.unavailable ? 'unavailable' : 'ok',
-    followers: parseCount(FOLLOWERS.exec(meta)?.[1]?.trim()),
+    followers: parseCount(shownFollowers),
+    ...(followersStep === null ? {} : { followersStep }),
     postCount: parseCount(POSTS.exec(meta)?.[1]?.trim()),
     bio: BIO.exec(meta)?.[1]?.trim() ?? '',
     bioLinks: raw.bioLinks ?? [],

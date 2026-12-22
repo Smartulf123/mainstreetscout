@@ -65,3 +65,15 @@ it('reads the post count from the meta description', () => {
   expect(buildProfileRecord(rawWith(meta), 'x').postCount).toBe(0);
   expect(buildProfileRecord(rawWith(''), 'x').postCount).toBeNull();
 });
+
+it.each([
+  ['20K', 20000, 1000],
+  ['2.5k', 2500, 100],
+  ['1.2M', 1200000, 100000],
+  ['3,397', 3397, undefined],
+])('records how precisely "%s" followers was shown', (shown, followers, step) => {
+  const raw = load('no-followers.json');
+  const r = buildProfileRecord({ ...raw, metaDescription: `${shown} Followers, 3 Following` }, 'x');
+  expect(r.followers).toBe(followers);
+  expect(r.followersStep).toBe(step);
+});

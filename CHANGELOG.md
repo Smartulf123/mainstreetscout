@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A follower count Instagram shows rounded, such as 20K, no longer passes or fails a limit it is too close to. The lead is listed as needing a manual look.
 - `leads.md` now shows why each lead passed, not only its follower count.
 - Claude asks whether to require a recent post when the request does not mention one.
 - New `maxVisits` setting to cap how many profiles a run opens.

@@ -16,3 +16,15 @@ export function parseCount(text) {
   const factor = suffix === 'k' ? 1_000 : suffix === 'm' ? 1_000_000 : 1;
   return Math.round(value * factor);
 }
+
+/**
+ * How coarse a short count is: "20K" moves in steps of 1,000, "2.5k" in steps of 100.
+ * @param {string | null | undefined} text
+ * @returns {number | null} null when the count was shown in full
+ */
+export function countStep(text) {
+  const match = /^\d+(?:\.(\d+))?([kKmM])$/.exec(text?.replace(/[\s,]/g, '') ?? '');
+  if (!match) return null;
+  const factor = match[2].toLowerCase() === 'k' ? 1_000 : 1_000_000;
+  return factor / 10 ** (match[1]?.length ?? 0);
+}

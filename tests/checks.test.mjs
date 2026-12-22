@@ -172,3 +172,19 @@ it('fails an active check for an account with zero posts', () => {
   expect(e.status).toBe('rejected');
   expect(e.results[0]).toMatchObject({ pass: false, evidence: 'the account has no posts' });
 });
+
+it.each([
+  [20000, 1000, { max: 20000 }, null],
+  [15000, 1000, { max: 20000 }, true],
+  [25000, 1000, { max: 20000 }, false],
+  [1000, 1000, { min: 1000 }, null],
+  [1200000, 100000, { min: 1000000 }, true],
+])('a count shown rounded as %i (step %i) against %j is %j', (followers, step, bounds, pass) => {
+  const e = evaluateChecks(
+    { ...profile('ok'), followers, followersStep: step },
+    criteria([{ id: 'f', type: 'followers', level: 'must', label: 'x', ...bounds }]),
+    today,
+  );
+  expect(e.results[0].pass).toBe(pass);
+  expect(e.results[0].evidence).toBe(`${followers.toLocaleString('en-US')} followers (rounded)`);
+});

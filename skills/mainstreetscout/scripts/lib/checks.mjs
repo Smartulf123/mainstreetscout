@@ -103,11 +103,15 @@ function runScriptCheck(check, profile, sources, contacts, kinds, today) {
   switch (check.type) {
     case 'followers': {
       if (profile.followers === null) return { pass: null, evidence: 'follower count not shown' };
-      const min = check.min ?? null;
-      const max = check.max ?? null;
-      const pass =
-        (min === null || profile.followers >= min) && (max === null || profile.followers <= max);
-      return { pass, evidence: `${profile.followers.toLocaleString('en-US')} followers` };
+      const min = check.min ?? -Infinity;
+      const max = check.max ?? Infinity;
+      // "20K" may stand for a few hundred either way, so a bound inside that span stays open.
+      const step = profile.followersStep ?? 0;
+      const low = profile.followers - step / 2;
+      const high = profile.followers + Math.max(step - 1, 0);
+      const pass = low >= min && high <= max ? true : high < min || low > max ? false : null;
+      const rounded = step > 0 ? ' (rounded)' : '';
+      return { pass, evidence: `${profile.followers.toLocaleString('en-US')} followers${rounded}` };
     }
     case 'active': {
       if (profile.postCount === 0) return { pass: false, evidence: 'the account has no posts' };

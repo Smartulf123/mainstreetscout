@@ -120,7 +120,7 @@ Rust was considered and rejected for v1: the slow part is the network, not our c
 - `languages`: languages to search in. Default `["en"]`.
 - `searchTerms` (optional): extra words for discovery. If empty, the agent derives queries from `subject`.
 - `checks`: zero or more. Each has a unique `id`, a `type`, a `level` (`must` or `nice`) and a human `label`. Type fields:
-  - `followers`: `min` and/or `max`.
+  - `followers`: `min` and/or `max`. A count shown rounded (20K, 1.2M) is unknown when a limit falls within its rounding.
   - `active`: `days` (the newest post must be at most this many days old).
   - `mentions`: `anyOf` (phrases; passes when any appears in the bio, post text or search result text), optional `allOf`.
   - `link`: `kinds` (passes when the bio links include any of these kinds) and/or `notKinds` (fails when any link is of these kinds). Kinds: `none`, `own-site`, `link-page`, `form`, `booking-platform`, `shop`, `messaging`, `social`, `maps`, `payment`.
@@ -162,6 +162,8 @@ Hint packs are suggestions. The agent offers a group when it fits the request; t
   "lastPostDate": "2026-11-23"
 }
 ```
+
+`followersStep` is present only when the count was shown rounded: 1000 for `20K`, 100 for `2.5k`.
 
 `status` is `ok`, `unavailable` (profile missing or private) or `blocked` (login wall or rate limit).
 
