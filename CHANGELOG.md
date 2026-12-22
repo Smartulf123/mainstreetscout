@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 - A follower count Instagram shows rounded, such as 20K, no longer passes or fails a limit it is too close to. The lead is listed as needing a manual look.
 - `leads.md` now shows why each lead passed, not only its follower count.

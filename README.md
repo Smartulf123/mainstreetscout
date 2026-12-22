@@ -101,14 +101,6 @@ This is an early version, [tested on live Instagram](docs/live-check.md) in smal
 
 Instagram's terms do not allow automated collection, and a one-person business account can be personal data under laws such as the GDPR. Read [RESPONSIBLE_USE.md](RESPONSIBLE_USE.md) before you use a list.
 
-## Alternatives
-
-- [ScrapeCreators skills](https://github.com/ScrapeCreators/social-media-research-skills) and [Apify agent skills](https://github.com/apify/agent-skills) use paid data services. Choose them for volume.
-- [Google Maps Scraper Kit](https://github.com/Mahanaicoach/google-maps-scraper-kit) starts from Google Maps. Choose it for businesses with a physical address.
-- [influencer-discovery](https://github.com/tigerless-labs/influencer-discovery) finds creators rather than brands.
-
-If you already have Firecrawl, Bright Data or Apify connected, Main Street Scout can [use them too](skills/mainstreetscout/references/providers.md).
-
 ## Removing someone from a list
 
 Delete their lines from the `.jsonl` files, `leads.csv`, `leads.md` and `links.txt` in the run folder, their file in `raw/`, and their row in `remembered-leads.md`. To keep them out of later runs, ask Claude to exclude the handle.
