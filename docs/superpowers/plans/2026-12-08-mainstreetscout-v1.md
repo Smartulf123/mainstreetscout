@@ -27,7 +27,7 @@
 - The antislop skill family is mandatory: `antislop-code` for every code comment, `antislop-copywriting` for README, docs, `SKILL.md`, hint packs, CLI messages and commit messages. No em dash character anywhere in the repo.
 - No "insta" or "gram" in any product, command or file name (Instagram brand guidelines).
 - License MIT, copyright holder as confirmed in Task 0.1.
-- Commit after every task. Nothing is pushed to GitHub without Kasper's explicit go-ahead for that push.
+- Commit after every task. Nothing is pushed to GitHub without the maintainer's explicit go-ahead for that push.
 - This repo has no connection to Hobby Oslo. No Hobby code, config, credentials or naming.
 
 ## Review Focus
@@ -95,7 +95,7 @@ mainstreetscout/
 **Interfaces:**
 - Produces: npm scripts `lint`, `format`, `typecheck`, `test`, `test:browser`, `check` (runs lint, typecheck, test in that order) used by every later task.
 
-- [ ] **Step 1: Confirm the two open decisions with Kasper**
+- [ ] **Step 1: Confirm the two open decisions with the maintainer**
 
 Ask for the GitHub owner account and the git author name and email. Record both in `docs/spec.md` under "Open decisions", replacing the bullets with the answers.
 
@@ -140,7 +140,7 @@ git add -A
 git commit -m "chore: bootstrap repo with tooling, MIT license and CI"
 ```
 
-- [ ] **Step 9: Create the GitHub repo (only after Kasper says go)**
+- [ ] **Step 9: Create the GitHub repo (only after the maintainer says go)**
 
 Run: `gh repo create <owner>/mainstreetscout --public --source . --description "Plain-language lead finder for small local businesses on Instagram."`, then `git push -u origin main`.
 Expected: CI runs and passes on GitHub.
@@ -439,7 +439,7 @@ it.each([
 4. `phrases` = the first 2 phrases from `mentions` checks, in check order (`anyOf` then `allOf`). For the first 2 terms and each of those phrases: `site:instagram.com <term> <place> "<phrase>"`.
 5. Remove duplicates, keep order, return at most 8.
 
-Hint pack shape is the spec's. Every pack has groups `signup`, `classes`, `shop`, `contact` to start; packs may add more groups. Content (reviewed with antislop-copywriting; Kasper reviews `no`, the rest are marked for native-speaker review in `CONTRIBUTING.md`):
+Hint pack shape is the spec's. Every pack has groups `signup`, `classes`, `shop`, `contact` to start; packs may add more groups. Content (reviewed with antislop-copywriting; the maintainer reviews `no`, the rest are marked for native-speaker review in `CONTRIBUTING.md`):
 - `en` (countries GB, US, IE, AU, CA, NZ): signup "dm to book", "message us", "link in bio", "venmo", "cash app", "zelle", "paypal"; classes "class", "workshop", "course", "lessons"; shop "shop now", "orders open", "ships worldwide", "made to order"; contact "email us", "text us", "whatsapp".
 - `no` (NO): signup "påmelding", "send meg en melding", "send oss en melding", "dm for", "vipps"; classes "kurs", "workshop", "verksted"; shop "nettbutikk", "bestilling", "sendes i posten"; contact "ring", "sms", "e-post".
 - `sv` (SE): signup "anmälan", "skicka ett meddelande", "swish"; classes "kurs", "workshop"; shop "webbshop", "beställning"; contact "ring", "sms", "mejla".
@@ -1088,12 +1088,12 @@ Content requirements:
 - [ ] **Step 1: Write the four files with antislop-copywriting loaded.**
 - [ ] **Step 2: Run the antislop delivery gate (scoped, copy pass)** and paste the PASS lines into the commit body. Run `npm run check` and `check-skill.mjs`. Expected: all PASS.
 - [ ] **Step 3: Commit** `git commit -m "docs: write README, responsible use and contributing guide"`
-- [ ] **Step 4: Release (only after Kasper says go)**
+- [ ] **Step 4: Release (only after the maintainer says go)**
 
 Run: `git tag v0.1.0`, `git push origin main --tags`, `gh release create v0.1.0 --title "v0.1.0" --notes-file CHANGELOG.md`.
 Expected: release page live, CI green on the tag.
 
-- [ ] **Step 5: Submit (only after Kasper says go)** the plugin at claude.ai/directory/manage, and check that `npx skills add <owner>/mainstreetscout` works from GitHub.
+- [ ] **Step 5: Submit (only after the maintainer says go)** the plugin at claude.ai/directory/manage, and check that `npx skills add <owner>/mainstreetscout` works from GitHub.
 
 ---
 
