@@ -5,14 +5,14 @@
     "url": "https://github.com/Smartulf123"
   },
   "metadata": {
-    "description": "Plain-language lead finder for small local businesses on Instagram.",
+    "description": "Find small brands on Instagram that are worth pitching. A free lead finder for Claude Code.",
     "version": "0.3.0"
   },
   "plugins": [
     {
       "name": "mainstreetscout",
       "source": "./",
-      "description": "Plain-language lead finder for small local businesses on Instagram.",
+      "description": "Find small brands on Instagram that are worth pitching. A free lead finder for Claude Code.",
       "category": "productivity",
       "version": "0.3.0"
     }

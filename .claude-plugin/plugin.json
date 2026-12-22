@@ -1,7 +1,7 @@
 {
   "name": "mainstreetscout",
   "version": "0.3.0",
-  "description": "Plain-language lead finder for small local businesses on Instagram.",
+  "description": "Find small brands on Instagram that are worth pitching. A free lead finder for Claude Code.",
   "author": {
     "name": "Kasper Aune Dahl",
     "url": "https://github.com/Smartulf123"

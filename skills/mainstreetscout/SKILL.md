@@ -1,6 +1,6 @@
 ---
 name: mainstreetscout
-description: Find Instagram accounts that match criteria the user describes in plain words, such as small local businesses, studios, makers, shops, service providers or creators, and return a ranked lead list with evidence for every check. Use this skill whenever the user wants leads, prospects, hosts, partners or suppliers found on Instagram, asks things like "find pottery studios in Oslo that run classes" or "tattoo artists in Berlin with a public email", or wants Instagram accounts filtered by followers, recent activity, bio links or what they post, even if they never say "lead".
+description: Find Instagram accounts that match criteria the user describes in plain words, such as small product brands, shops, local businesses, service providers or creators, and return a ranked lead list with evidence for every check. Use this skill whenever the user wants leads, prospects, brands to pitch, clients, partners or suppliers found on Instagram, asks things like "find skincare brands under 20k followers that sell online" or "tattoo artists in Berlin with a public email", or wants Instagram accounts filtered by followers, recent activity, bio links or what they post, even if they never say "lead".
 ---
 
 # Main Street Scout

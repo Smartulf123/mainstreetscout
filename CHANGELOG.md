@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- README, descriptions and worked examples rewritten for people who sell to small brands. No change to how the tool works.
+
 ## 0.3.0
 
 - Optional `signals` in `criteria.json`, all off by default: `reels` (reels among the grid posts), `cadence` (median and longest gap between grid posts), `ratings` (agent-given 1 to 5 need, pay and fit) and `contentGap` (1 to 5 "real brand, weak content"). They add columns at the end of `leads.csv` and an "Extra signals" list in `leads.md`. Without `signals`, output is unchanged, and the 0 to 100 score never uses them.

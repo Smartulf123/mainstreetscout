@@ -1,6 +1,6 @@
 # Main Street Scout: v1 spec
 
-Plain-language lead finder for small local businesses on Instagram.
+Find small brands on Instagram that are worth pitching. A free lead finder for Claude Code.
 
 Status: agreed 8 December 2026, revised the same day to make criteria open-ended. This document is the source of truth for the v1 implementation plan in `docs/superpowers/plans/2026-12-08-mainstreetscout-v1.md`.
 
@@ -29,7 +29,7 @@ The tool makes no assumption about industry, business model or how a business ta
 
 ## Who it is for
 
-Founders of marketplaces, agencies and small businesses who do manual outreach to small local businesses and creators, in any country and any language.
+First: freelancers and agencies who sell services to small brands. It also works for anyone else who does manual outreach to accounts on Instagram, in any country and any language.
 
 ## Where it stands against existing tools
 
@@ -40,7 +40,7 @@ Found in the 8 December 2026 check (`check-reports/2026-12-08-ai-lead-finder-ski
 - Sellbird and Google Maps Scraper Kit find small businesses without websites, but from maps and websites, not Instagram.
 - Scout and instagram-lead-parser are free, but need the user to supply usernames.
 
-Main Street Scout's angle: free by default, open source (MIT), aimed at small local businesses, any criteria the user can describe, and proof for every check.
+Main Street Scout's angle: free by default, open source (MIT), aimed at small brands and businesses rather than influencers, any criteria the user can describe, and proof for every check.
 
 How we treat those projects:
 

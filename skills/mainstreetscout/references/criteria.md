@@ -8,10 +8,10 @@ The user describes what they want. Your job is to write that down as a file the 
 |---|---|
 | `version` | Always `2`. |
 | `request` | The user's own words, copied. |
-| `subject` | What to find, short, in the user's words: "pottery studios that run classes". Required. |
+| `subject` | What to find, short, in the user's words: "independent skincare brands". Required. |
 | `location` | `{ "text": "Oslo", "country": "NO" }`, `{ "text": "Scandinavia" }`, or `null` for anywhere. `country` is an optional two-letter code; it is only used to offer hint packs. |
 | `languages` | Two-letter codes of the languages to search in. Default `["en"]`. Add the local language for a local search. |
-| `searchTerms` | Short phrases people would type to find these accounts, such as the local word for the subject ("keramikkurs"). Without them the whole `subject` becomes the search query, which works badly when it is a long phrase. Optional, but add one to three. |
+| `searchTerms` | Short phrases people would type to find these accounts, such as the local word for the subject ("hudpleie"). Without them the whole `subject` becomes the search query, which works badly when it is a long phrase. Optional, but add one to three. |
 | `checks` | The conditions, each `must` or `nice`. See below. |
 | `exclude` | `{ "handles": ["@known"], "crmCsv": "crm-export.csv" }` to skip accounts the user already knows. A relative CSV path is read from the folder that holds the run folders. |
 | `limit` | How many qualified leads to stop at. Default 25, at most 100. |
@@ -35,13 +35,13 @@ Link kinds: `none` (no link in bio), `own-site`, `link-page` (Linktree and simil
 
 ## Must or nice to have
 
-- Words like "must", "only", "need", "has to", or a plain condition in the request ("pottery studios in Oslo that run classes") mean `must`.
+- Words like "must", "only", "need", "has to", or a plain condition in the request ("skincare brands in the UK that sell online") mean `must`.
 - Words like "ideally", "bonus", "preferably", "if possible" mean `nice`.
 - When it is unclear, ask once. Do not turn a wish into a hard rule.
 
 ## Writing a judge question
 
-One yes-or-no question about something visible on the profile. Good: "Does this account run classes or workshops that members of the public can sign up for?" Too vague: "Is this a good lead?" The agent answers it later from the bio, search snippets and a screenshot, so ask about what those can show.
+One yes-or-no question about something visible on the profile. Good: "Does this brand make and sell its own products?" Too vague: "Is this a good lead?" The agent answers it later from the bio, search snippets and a screenshot, so ask about what those can show.
 
 ## When the request is incomplete
 
@@ -68,22 +68,23 @@ Only add `signals` when the user or a preset asks for them. None of them changes
 
 ## Worked examples
 
-### Pottery classes in Oslo (Norwegian)
+### Skincare brands in Norway (Norwegian)
 
-Request: "Finn keramikkverksteder i Oslo som holder kurs, under 10k følgere, uten egen nettside."
+Request: "Finn norske hudpleiemerker som selger på nett, under 20k følgere, helst med e-post."
 
 ```json
 {
   "version": 2,
-  "request": "Finn keramikkverksteder i Oslo som holder kurs, under 10k følgere, uten egen nettside.",
-  "subject": "keramikkverksteder som holder kurs",
-  "location": { "text": "Oslo", "country": "NO" },
+  "request": "Finn norske hudpleiemerker som selger på nett, under 20k følgere, helst med e-post.",
+  "subject": "norske hudpleiemerker",
+  "location": { "text": "Norge", "country": "NO" },
   "languages": ["no"],
-  "searchTerms": ["keramikkurs", "dreiekurs"],
+  "searchTerms": ["norsk hudpleie", "naturlig hudpleie nettbutikk"],
   "checks": [
-    { "id": "followers", "type": "followers", "level": "must", "label": "under 10,000 followers", "max": 10000 },
-    { "id": "no-site", "type": "link", "level": "must", "label": "no own website", "notKinds": ["own-site", "booking-platform"] },
-    { "id": "classes", "type": "judge", "level": "must", "label": "runs classes", "question": "Does this account run pottery classes people can sign up for?" }
+    { "id": "followers", "type": "followers", "level": "must", "label": "under 20,000 followers", "max": 20000 },
+    { "id": "shop-link", "type": "link", "level": "must", "label": "bio link that can lead to a shop", "kinds": ["shop", "own-site", "link-page"] },
+    { "id": "own-brand", "type": "judge", "level": "must", "label": "sells its own skincare", "question": "Is this a skincare brand selling its own products, rather than a reseller or salon?" },
+    { "id": "email", "type": "contact", "level": "nice", "label": "public email", "anyOf": ["email"] }
   ]
 }
 ```
@@ -125,18 +126,19 @@ No check about bookings, prices or websites: the user did not ask for one.
 }
 ```
 
-### Ceramicists who sell online (no location)
+### Coffee roasters who sell online (no location)
 
 ```json
 {
   "version": 2,
-  "request": "Ceramicists who sell online through a shop link, active this month.",
-  "subject": "ceramicists selling their work",
+  "request": "Independent coffee roasters who sell online, active this month.",
+  "subject": "independent coffee roasters",
   "location": null,
   "languages": ["en"],
   "checks": [
-    { "id": "shop", "type": "link", "level": "must", "label": "links to a shop", "kinds": ["shop", "own-site", "link-page"] },
-    { "id": "active", "type": "active", "level": "must", "label": "posted in the last 30 days", "days": 30 }
+    { "id": "shop", "type": "link", "level": "must", "label": "bio link that can lead to a shop", "kinds": ["shop", "own-site", "link-page"] },
+    { "id": "active", "type": "active", "level": "must", "label": "posted in the last 30 days", "days": 30 },
+    { "id": "independent", "type": "judge", "level": "must", "label": "independent roaster", "question": "Is this an independent roaster selling its own coffee, not a chain or a café that only serves it?" }
   ]
 }
 ```

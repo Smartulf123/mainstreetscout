@@ -1,27 +1,24 @@
 # Main Street Scout
 
-Plain-language lead finder for small local businesses on Instagram.
+Find small brands on Instagram that are worth pitching.
 
-You describe the accounts you want in your own words. Main Street Scout turns that into checks, finds candidate accounts through web search, reads each public profile the way a logged-out visitor sees it, and gives you a ranked list. Every pass or fail comes with the quote or observation behind it, so you can see why an account made the list before you contact it.
+Main Street Scout is a free Claude Code skill for freelancers and agencies who sell to small brands. You describe the brands you want in a sentence. It finds candidates, opens each public profile without logging in, checks it against your conditions, and gives you a ranked list with the reason each brand passed or failed.
 
-It is a skill for Claude Code, packaged as a plugin. It runs on free tools: Claude's web search and a logged-out browser through Playwright MCP, which the plugin sets up.
+## What you get
 
-## What you can ask for
+You ask:
 
-Any kind of account, anywhere, in any language you can search in. Some requests it was tested with:
+> Find independent skincare brands with 1,000 to 20,000 followers that posted in the last two months and sell online.
 
-- "Pottery studios in London that run beginner classes, under 10k followers."
-- "Boulangeries artisanales à Lyon, moins de 5000 abonnés, actives depuis 60 jours."
-- "Tattoo artists in Berlin who post flash designs and have a public email."
+You get a spreadsheet with a row per brand. These rows come from the tool, run on invented accounts:
 
-The conditions are yours to choose. If your request does not mention websites, payment methods or booking pages, the skill does not check for them.
+| Account | Result | Followers | Last post | Why |
+|---|---|---|---|---|
+| @example.balm | Qualified | 6,240 | 2 days ago | "Small batch balms, made by us in Leeds" |
+| @example.soapworks | Qualified | 3,180 | 3 days ago | "Cold process soap. New bars every Friday" |
+| @example.glow | Needs a look | 11,900 | 4 days ago | Could not tell whether they make their own products |
 
-## What it does not do
-
-- It never logs in to Instagram, and never sends messages, follows or likes. You get a list; contacting people is up to you.
-- It does not collect at scale. A run visits at most 60 profiles, with a pause of 3 to 6 seconds between visits.
-- It does not read captions or comments. Logged-out profile pages show the bio, the follower count, the bio links and the dates of the latest posts.
-- It covers Instagram only. Facebook pages may come later.
+A fourth account was left out: its bio said "Beauty deals from brands we love", so it is a reseller.
 
 ## Install
 
@@ -32,87 +29,92 @@ In Claude Code:
 /plugin install mainstreetscout@mainstreetscout
 ```
 
-Or add only the skill with [skills](https://skills.sh):
+You need Node 20 or newer. The plugin sets up the browser tool it uses ([Playwright MCP](https://github.com/microsoft/playwright-mcp)). There is no API key and nothing to pay beyond your Claude plan.
+
+<details>
+<summary>Install only the skill, without the plugin</summary>
 
 ```
 npx skills add Smartulf123/mainstreetscout
-```
-
-With the skill alone you also need Playwright MCP:
-
-```
 claude mcp add playwright -- npx @playwright/mcp@latest --isolated
 ```
 
-The scripts need Node 20 or newer. They have no dependencies to install.
+</details>
 
-## A first run
+## Try it
 
-1. Ask in plain words, for example "find bakeries in Lyon with under 5000 followers that posted in the last two months".
-2. Claude writes your request down as checks and shows them to you, sorted into "must" and "nice to have". Nothing is searched until you say yes.
-3. If there is a hint pack for your language or country, Claude offers groups of common phrases (ways to sign up, classes, selling, contact). You can add them as search words, as a nice-to-have check, or skip them.
-4. Claude searches, opens each candidate profile, runs the checks and answers any judged checks from the bio, search results and a screenshot of the grid.
-5. You get a ranked table, a list of accounts that need a manual look, and the profile links as one comma-separated line you can paste anywhere.
+Paste one of these into Claude Code and change the details:
 
-## Checks
+- "Use the small product brands preset to find candle and home goods brands in the UK."
+- "Find independent coffee roasters in Germany under 15k followers, ideally with a public email."
+- "Find clothing brands in Copenhagen that posted this month and link to their own shop."
 
-| Type | Checks | Example request |
-|---|---|---|
-| `followers` | follower count between a minimum and a maximum | "under 10k followers" |
-| `active` | latest post within a number of days | "posted in the last 3 months" |
-| `mentions` | words or phrases in the bio or search results | "mentions workshops" |
-| `link` | what the bio link is: none, own website, link page, form, booking platform, shop, messaging, social, maps, payment | "no website of their own" |
-| `contact` | a public email or phone number | "has a public email" |
-| `judge` | a yes-or-no question Claude answers from what the profile shows | "posts flash designs customers can pick from" |
+Claude first shows you the conditions it understood. Nothing is searched until you say yes.
 
-Each check is either `must` (an account that fails it is rejected) or `nice` (it raises the score). When a must check cannot be read, the account goes to "needs a manual look" instead of being rejected.
+It works for any kind of account, in any language you can search in. Small brands are the main use, not a limit.
 
-### Agent judged
+## What it can check
 
-A `judge` check is answered by Claude, not by a script, and Claude has to record the evidence it used. Leads that passed a judged must check are marked "agent judged" in the output. Look at those before you rely on them.
+| You say | It checks |
+|---|---|
+| "under 20k followers" | Follower count |
+| "posted this month" | Date of the latest post |
+| "sells online", "no website" | What the bio link is: own site, shop, link page, booking page and so on |
+| "has an email" | Public email or phone number |
+| "mentions wholesale" | Words in the bio or search results |
+| "makes their own products" | A yes-or-no question Claude answers from the profile |
 
-## Output
+Each condition is a must or a nice to have. Failing a must rules the account out. If a must cannot be confirmed, the account goes under "needs a manual look".
 
-Each run gets its own folder under `mainstreetscout-runs/` in your working directory:
+Claude's own answers are marked "agent judged", with the evidence it used. Check those yourself before you pitch.
 
-- `leads.md`: the ranked table, accounts that need a manual look, accounts that could not be read, and the links to copy.
-- `leads.csv`: one row per account with followers, last post date, link kinds, emails, phones, bio, score and every check with its evidence. It opens in Excel and Google Sheets.
-- `links.txt`: the qualified profile links, comma-separated.
-- `criteria.json`, `candidates.jsonl`, `profiles.jsonl`, `judgements.jsonl`, `visual.jsonl` and `raw/`: the working files.
+## Finding brands you can help
 
-Nothing leaves your machine except the searches and the page visits.
+The small product brands preset covers beauty, supplements and home goods. It adds columns that help you decide who to pitch first:
 
-## Remembering leads between runs
+- how many of the recent posts are reels
+- how often they post
+- 1 to 5 ratings for need, ability to pay and fit
+- a content gap rating, where 5 means a real brand whose photos and videos are weak
 
-At the start of each run, Claude asks whether to remember the leads from that run. It is off unless you say yes. With memory on:
+The ratings are Claude's judgement, with a reason. They do not change the ranking.
 
-- Every lead you are shown (qualified or needing a manual look) is added to `mainstreetscout-runs/remembered-leads.md`.
-- Later runs with memory on skip those accounts, so you never get the same lead twice.
-- The file is a plain table. Change the status column to `contacted`, `replied` or `not a fit`, and write anything in the note column. Your edits are kept.
-- Delete a row to see that account in future runs again.
+## Where the list ends up
 
-Accounts that were rejected are not remembered, because an account that failed one search may fit the next.
+Each run gets a folder under `mainstreetscout-runs/`:
 
-## Optional providers
+- `leads.csv`: every brand with every check and its evidence. Opens in Excel and Google Sheets.
+- `leads.md`: a short ranked summary.
+- `links.txt`: the qualified profile links.
 
-If you already have Firecrawl, Bright Data or Apify connected in Claude Code, the skill can use them for discovery or for reading profiles, for example when Instagram keeps showing a login wall. It never asks you to sign up for one. See `skills/mainstreetscout/references/providers.md`.
+Claude can also remember who it has shown you, so the next run skips them. It asks each time, and memory is off unless you say yes. You can mark brands as contacted, replied or not a fit in `remembered-leads.md`.
+
+## Limits
+
+- **It does not contact anyone.** No logging in, messages, follows or likes.
+- **It is slow on purpose.** At most 60 profiles a run, with pauses between them.
+- **It only finds accounts that show up in web search.**
+- **It cannot read captions or open bio links.** It sees what a logged-out visitor sees.
+- **Instagram may block it.** After two blocked profiles in a row, it stops and gives you what it has.
+
+This is an early version. Profile reading and checking have been [tested on live Instagram](docs/live-check.md) in small runs. A full run through the installed plugin has not been tested yet.
+
+Instagram's terms do not allow automated collection, and a one-person business account can be personal data under laws such as the GDPR. Read [RESPONSIBLE_USE.md](RESPONSIBLE_USE.md) before you use a list.
+
+## Alternatives
+
+- [ScrapeCreators skills](https://github.com/ScrapeCreators/social-media-research-skills) and [Apify agent skills](https://github.com/apify/agent-skills) use paid data services. Choose them for volume.
+- [Google Maps Scraper Kit](https://github.com/Mahanaicoach/google-maps-scraper-kit) starts from Google Maps. Choose it for businesses with a physical address.
+- [influencer-discovery](https://github.com/tigerless-labs/influencer-discovery) finds creators rather than brands.
+
+If you already have Firecrawl, Bright Data or Apify connected, Main Street Scout can [use them too](skills/mainstreetscout/references/providers.md).
 
 ## Removing someone from a list
 
-If a person asks to be removed, delete the lines with their handle from every `.jsonl` file in the run folder and from `leads.csv`, `leads.md` and `links.txt`, and delete `raw/<handle>.json`. If you use memory, delete their row in `remembered-leads.md` as well. To keep them out of later runs, add the handle to `exclude.handles` in your criteria or to the CRM CSV you exclude.
-
-## Responsible use
-
-Instagram's terms do not allow automated collection, and a business account run by one person can be personal data under laws such as the GDPR. Read [RESPONSIBLE_USE.md](RESPONSIBLE_USE.md) before you use the list.
-
-## Other options
-
-InstaVision, ScrapeCreators and the Instagram skills built on Apify are paid services that return Instagram data at larger volume. Main Street Scout is slower and smaller on purpose: it is free, it works from criteria you write in your own words, and it shows the evidence for each check. If you need thousands of profiles a day, one of the paid services is the better fit.
+Delete their lines from the `.jsonl` files, `leads.csv`, `leads.md` and `links.txt` in the run folder, their file in `raw/`, and their row in `remembered-leads.md`. To keep them out of later runs, ask Claude to exclude the handle.
 
 ## Contributing
 
 Hint packs for more languages are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## License
-
-MIT. See [LICENSE](LICENSE).
+MIT licensed. See [LICENSE](LICENSE).

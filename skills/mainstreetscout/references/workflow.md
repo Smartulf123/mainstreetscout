@@ -4,14 +4,14 @@ The procedure for one run, stage by stage. `mss` below means `node <this skill's
 
 ## 1. Criteria
 
-1. Pick a short slug from the request (`pottery-oslo`, `tattoo-berlin`) and run `mss init --slug <slug>`. It prints `runDir`.
+1. Pick a short slug from the request (`skincare-uk`, `tattoo-berlin`) and run `mss init --slug <slug>`. It prints `runDir`.
 2. Write `<runDir>/criteria.json` from the request. `criteria.md` explains the format and how to choose check types and levels.
 3. Run `mss criteria <runDir>`. If it returns `invalid-criteria`, fix the file and run it again.
 4. Show the user what you understood, in plain words, before anything else happens. For example:
 
-   > I'll look for pottery studios that run classes, in Oslo.
-   > Must: under 10,000 followers; posted in the last 90 days; no own website; runs classes people can join (I'll judge this from the profile).
-   > Nice to have: mentions sign-up or payment by message; public email or phone.
+   > I'll look for independent skincare brands in the UK.
+   > Must: under 20,000 followers; posted in the last 60 days; a bio link that can lead to a shop; makes its own products (I'll judge this from the profile).
+   > Nice to have: public email.
    > I'll stop at 25 matches.
    > Do you want me to remember the leads from this run, so later searches skip them? (12 leads are remembered from earlier runs.)
    > Shall I start?
