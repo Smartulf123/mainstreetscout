@@ -15,6 +15,15 @@ import { readMemory } from './memory.mjs';
 const DEFAULT_MAX_VISITS = 60;
 
 /**
+ * The user can lower the visit cap, never raise it.
+ * @param {Criteria} criteria
+ * @param {number} [ceiling]
+ */
+export function visitCap(criteria, ceiling = DEFAULT_MAX_VISITS) {
+  return Math.min(criteria.maxVisits ?? ceiling, ceiling);
+}
+
+/**
  * @param {string} baseDir
  * @param {string} slug
  * @param {string} today
@@ -196,7 +205,7 @@ export function evaluateRun(runDir, criteria, today) {
  *   | { done: true, reason: 'limit-reached' | 'budget-used' | 'blocked-twice' | 'no-candidates' }}
  */
 export function nextCandidate(runDir, criteria, today, opts = {}) {
-  const maxVisits = opts.maxVisits ?? DEFAULT_MAX_VISITS;
+  const maxVisits = visitCap(criteria, opts.maxVisits);
   const random = opts.random ?? Math.random;
   /** @type {ProfileRecord[]} */
   const visits = readJsonl(files(runDir).profiles);

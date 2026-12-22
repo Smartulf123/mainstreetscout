@@ -132,3 +132,39 @@ it('reports memory in mss criteria and skips remembered leads', () => {
     mss('candidate', runDir, '--url', 'https://www.instagram.com/old_lead/', '--query', 'q'),
   ).toMatchObject({ added: false, reason: 'remembered' });
 });
+
+it('adds a whole list of search results in one call', () => {
+  const file = path.join(tmp, 'hits.json');
+  writeFileSync(
+    file,
+    JSON.stringify([
+      { url: 'https://www.instagram.com/example_one/', query: 'q', snippet: 'soap' },
+      { url: 'https://www.instagram.com/example_one/', query: 'q2' },
+      { url: 'https://www.instagram.com/p/AbC123/', query: 'q' },
+    ]),
+  );
+  const out = mss('candidates', runDir, '--file', file);
+  expect(out.added).toEqual(['example_one']);
+  expect(out.skipped).toEqual([
+    { url: 'https://www.instagram.com/example_one/', reason: 'duplicate' },
+    { url: 'https://www.instagram.com/p/AbC123/', reason: 'needs-handle' },
+  ]);
+});
+
+it('rejects a candidates file that is not a list', () => {
+  const file = path.join(tmp, 'hits.json');
+  writeFileSync(file, '{}');
+  expect(mssRaw('candidates', runDir, '--file', file).stdout).toContain('invalid-candidates');
+});
+
+it('returns what was read, so the agent does not have to open the raw file', () => {
+  const p = mss('profile', runDir, '--raw', 'tests/fixtures/raw/ok.json', '--today', '2026-12-08');
+  expect(p.profile).toEqual(
+    expect.objectContaining({
+      bio: expect.any(String),
+      bioLinks: expect.any(Array),
+      followers: expect.any(Number),
+      lastPostDate: expect.any(String),
+    }),
+  );
+});

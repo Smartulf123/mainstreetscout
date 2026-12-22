@@ -75,7 +75,7 @@ Not in v1: Facebook, logging in to Instagram, sending messages or emails, a host
 | 2 | Script language | Plain JavaScript, ES modules (`.mjs`), type-checked with JSDoc and `// @ts-check`. No build step. |
 | 3 | Runtime dependencies | None. CSV, dates, numbers and validation are small local modules. Dev dependencies only: Vitest, Biome, TypeScript (for `tsc --noEmit` type checks of JS), `@playwright/test`. |
 | 4 | Browser | Playwright MCP (`npx @playwright/mcp@latest --isolated`), configured by the plugin. Any browser tool the user already has also works. |
-| 5 | Free discovery | The agent's built-in web search with `site:instagram.com` queries. |
+| 5 | Free discovery | The agent's built-in web search, limited to instagram.com. |
 | 6 | Optional paid sources | Firecrawl, Bright Data, Apify MCPs, used only if already connected. |
 | 7 | Profile reading | A browser snippet run through `browser_evaluate` that returns the meta description, bio links and grid post image alt texts. Parsing happens in Node. |
 | 8 | Visual scoring and judged checks | The agent reads one cropped screenshot of the grid (`browser_take_screenshot`) plus the profile text. No image library. |

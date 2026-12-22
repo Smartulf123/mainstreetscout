@@ -130,3 +130,17 @@ it('remembers the listed leads when memory is on, and only then', () => {
   expect(out.memory).toMatchObject({ added: 3, total: 3 });
   expect(readFileSync(out.markdown, 'utf8')).toContain('remembered-leads.md');
 });
+
+it('shows why each lead passed, preferring the judged evidence', () => {
+  const followers = /** @type {const} */ ({
+    id: 'f',
+    type: 'followers',
+    level: 'must',
+    label: 'small',
+    max: 5000,
+  });
+  exportRun(seededRun, { ...crit, checks: [followers, ...crit.checks] }, today);
+  const md = readFileSync(path.join(seededRun, 'leads.md'), 'utf8');
+  const row = md.split('\n').find((line) => line.includes('[@lead_one]'));
+  expect(row).toContain('| class poster in grid |');
+});

@@ -175,3 +175,25 @@ it('skips remembered leads only when memory is on', () => {
   });
   expect(addCandidate(run, crit, { url, query: 'q' }).added).toBe(true);
 });
+
+it('stops at the visit cap the user set', () => {
+  const checked = validateCriteria({ version: 2, subject: 'soap makers', maxVisits: 1 });
+  if (!checked.ok) throw new Error(checked.errors.join('; '));
+  const dir = createRun(mkdtempSync(path.join(tmpdir(), 'mss-cap-')), 'cap', '2026-12-08');
+  appendJsonl(path.join(dir, 'profiles.jsonl'), {
+    handle: 'first',
+    status: 'ok',
+    bio: '',
+    bioLinks: [],
+    posts: [],
+  });
+  expect(nextCandidate(dir, checked.criteria, '2026-12-08')).toEqual({
+    done: true,
+    reason: 'budget-used',
+  });
+});
+
+it.each([0, 61, 2.5, '10'])('refuses maxVisits %s', (maxVisits) => {
+  const checked = validateCriteria({ version: 2, subject: 'soap makers', maxVisits });
+  expect(checked.ok).toBe(false);
+});

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- `leads.md` now shows why each lead passed, not only its follower count.
+- Claude asks whether to require a recent post when the request does not mention one.
+- New `maxVisits` setting to cap how many profiles a run opens.
+- Search queries no longer start with `site:`; the search is limited to instagram.com instead.
+- Fewer steps per run: new `mss candidates` command, `mss profile` returns what it read, and profile data is saved straight to file.
 - README, descriptions and worked examples rewritten for people who sell to small brands. No change to how the tool works.
 
 ## 0.3.0

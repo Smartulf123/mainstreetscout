@@ -17,6 +17,7 @@ import {
   nextCandidate,
   readJsonl,
   recordJudgement,
+  visitCap,
 } from './lib/run-store.mjs';
 import { RATING_FIELDS } from './lib/signals.mjs';
 
@@ -36,7 +37,7 @@ class CliError extends Error {
 }
 
 const USAGE =
-  'usage: mss <init|criteria|candidate|next|profile|judge|visual|rate|export|status> [runDir] [options]';
+  'usage: mss <init|criteria|candidate|candidates|next|profile|judge|visual|rate|export|status> [runDir] [options]';
 
 function localToday() {
   const now = new Date();
@@ -97,6 +98,7 @@ export function run(argv) {
       query: { type: 'string' },
       snippet: { type: 'string' },
       raw: { type: 'string' },
+      file: { type: 'string' },
       handle: { type: 'string' },
       check: { type: 'string' },
       pass: { type: 'string' },
@@ -141,6 +143,35 @@ export function run(argv) {
         snippet: values.snippet,
       });
     }
+    case 'candidates': {
+      const runDir = requireRun(runArg);
+      const criteria = loadCriteria(runDir);
+      /** @type {unknown} */
+      let hits;
+      try {
+        hits = JSON.parse(readFileSync(values.file ?? '', 'utf8'));
+      } catch {
+        hits = null;
+      }
+      if (!Array.isArray(hits)) {
+        throw new CliError('invalid-candidates', 'candidates needs --file with a JSON list');
+      }
+      /** @type {string[]} */
+      const added = [];
+      /** @type {{ url: string, reason: string }[]} */
+      const skipped = [];
+      for (const hit of hits) {
+        const url = String(hit?.url ?? '');
+        const result = addCandidate(runDir, criteria, {
+          url,
+          query: String(hit?.query ?? ''),
+          snippet: typeof hit?.snippet === 'string' ? hit.snippet : undefined,
+        });
+        if (result.added && result.handle) added.push(result.handle);
+        else skipped.push({ url, reason: result.reason ?? 'not-instagram' });
+      }
+      return { added, skipped };
+    }
     case 'next': {
       const runDir = requireRun(runArg);
       return nextCandidate(runDir, loadCriteria(runDir), today, { maxVisits: MAX_VISITS });
@@ -162,6 +193,12 @@ export function run(argv) {
       const evaluation = evaluationFor(runDir, criteria, record.handle, today);
       return {
         handle: record.handle,
+        profile: {
+          bio: record.bio,
+          bioLinks: record.bioLinks,
+          followers: record.followers,
+          lastPostDate: record.lastPostDate,
+        },
         status: evaluation.status,
         results: evaluation.results,
         pendingJudgements: evaluation.pendingJudgements,
@@ -244,7 +281,8 @@ export function run(argv) {
     }
     case 'status': {
       const runDir = requireRun(runArg);
-      const evaluated = evaluateRun(runDir, loadCriteria(runDir), today);
+      const criteria = loadCriteria(runDir);
+      const evaluated = evaluateRun(runDir, criteria, today);
       /** @type {Record<string, number>} */
       const counts = { qualified: 0, unknown: 0, rejected: 0, unavailable: 0 };
       for (const e of evaluated) counts[e.evaluation.status]++;
@@ -257,7 +295,7 @@ export function run(argv) {
       ).size;
       return {
         counts,
-        visitsLeft: Math.max(0, MAX_VISITS - visits.length),
+        visitsLeft: Math.max(0, visitCap(criteria, MAX_VISITS) - visits.length),
         waiting,
         pending: evaluated
           .filter((e) => e.evaluation.pendingJudgements.length > 0)

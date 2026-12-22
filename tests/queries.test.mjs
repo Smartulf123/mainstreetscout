@@ -23,18 +23,18 @@ it('builds queries from search terms, place and mention phrases', () => {
     ],
   });
   expect(q).toEqual([
-    'site:instagram.com keramikkurs Oslo',
-    'site:instagram.com dreiekurs Oslo',
-    'site:instagram.com keramikkurs Oslo "påmelding"',
-    'site:instagram.com keramikkurs Oslo "vipps"',
-    'site:instagram.com dreiekurs Oslo "påmelding"',
-    'site:instagram.com dreiekurs Oslo "vipps"',
+    'keramikkurs Oslo',
+    'dreiekurs Oslo',
+    'keramikkurs Oslo "påmelding"',
+    'keramikkurs Oslo "vipps"',
+    'dreiekurs Oslo "påmelding"',
+    'dreiekurs Oslo "vipps"',
   ]);
 });
 
 it('falls back to the subject and works without a place', () => {
   expect(buildSearchQueries({ ...base, subject: 'vegan bakeries', location: null })).toEqual([
-    'site:instagram.com vegan bakeries',
+    'vegan bakeries',
   ]);
 });
 

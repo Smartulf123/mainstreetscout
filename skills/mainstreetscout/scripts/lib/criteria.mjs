@@ -56,6 +56,14 @@ export function validateCriteria(input) {
     errors.push('limit must be between 1 and 100');
   }
 
+  const maxVisits = raw.maxVisits;
+  if (
+    maxVisits !== undefined &&
+    (!Number.isInteger(maxVisits) || maxVisits < 1 || maxVisits > 60)
+  ) {
+    errors.push('maxVisits must be between 1 and 60');
+  }
+
   const remember = raw.remember === undefined ? false : raw.remember;
   if (typeof remember !== 'boolean') errors.push('remember must be true or false');
 
@@ -85,6 +93,7 @@ export function validateCriteria(input) {
       checks: /** @type {Check[]} */ (checks),
       exclude: { handles, crmCsv: nonEmptyString(exclude.crmCsv) ? exclude.crmCsv : null },
       limit,
+      ...(maxVisits === undefined ? {} : { maxVisits }),
       remember: remember === true,
       ...(signals === undefined ? {} : { signals }),
     },

@@ -169,10 +169,16 @@ function renderMarkdown(runDir, criteria, counts, qualified, unknown, unavailabl
     lines.push('| # | Account | Score | Followers | Last post | Agent judged | Evidence |');
     lines.push('|---|---|---|---|---|---|---|');
     qualified.forEach((e, i) => {
-      const firstPass = e.evaluation.results.find(
+      const passed = e.evaluation.results.filter(
         (/** @type {CheckResult} */ r) => r.level === 'must' && r.pass === true,
       );
-      const evidence = (firstPass?.evidence ?? '').replace(/\|/g, '/').replace(/\s+/g, ' ');
+      // A judged quote says why the account fits; a follower count does not.
+      const judged = passed.filter((/** @type {CheckResult} */ r) => r.by === 'agent');
+      const evidence = (judged.length > 0 ? judged : passed)
+        .map((/** @type {CheckResult} */ r) => r.evidence)
+        .join('; ')
+        .replace(/\|/g, '/')
+        .replace(/\s+/g, ' ');
       lines.push(
         `| ${i + 1} | [@${e.handle}](${e.profile.url}) | ${e.score} | ` +
           `${e.profile.followers ?? '?'} | ${e.profile.lastPostDate ?? '?'} | ` +

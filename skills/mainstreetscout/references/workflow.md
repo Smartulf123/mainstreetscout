@@ -16,6 +16,8 @@ The procedure for one run, stage by stage. `mss` below means `node <this skill's
    > Do you want me to remember the leads from this run, so later searches skip them? (12 leads are remembered from earlier runs.)
    > Shall I start?
 
+When the request says nothing about recent activity, add one line asking: "Should I also require a post in the last 90 days? Without it, accounts that have gone quiet can pass." Add an `active` check only on a yes.
+
 5. Wait for a yes. Apply any changes the user asks for and repeat steps 3 and 4.
 6. Memory is the user's choice for each run. Ask every time and leave out the remembered count when `memory.remembered` is 0. On a yes, set `"remember": true` in `criteria.json` and run `mss criteria` again. With memory on, `mss candidate` returns `remembered` for accounts the user was already shown; treat them like excluded accounts. If the user wants to see a remembered account again, tell them to delete its row in `remembered-leads.md`.
 
@@ -29,9 +31,10 @@ Add accepted phrases to `searchTerms` or to a `mentions` check, as the user chos
 
 ## 3. Discovery
 
-1. Run each query in `queries` through your web search tool.
-2. For every result whose URL is on instagram.com, run:
-   `mss candidate <runDir> --url <url> --query <query> --snippet <the result's description text>`
+1. Run each query in `queries` through your web search tool, limited to the domain instagram.com (an allowed-domains option). Only if the tool cannot limit domains, put `site:instagram.com` in front of the query.
+2. Write every result whose URL is on instagram.com to `<runDir>/hits.json` as one list, `[{ "url": "...", "query": "...", "snippet": "the result's description text" }]`, then run:
+   `mss candidates <runDir> --file <runDir>/hits.json`
+   It returns `added` and `skipped` with a reason for each. For a single URL later, `mss candidate <runDir> --url <url> --query <query> --snippet <text>` does the same.
    The snippet matters: logged-out profiles hide post captions, so search result text is often the only place a post's wording shows up.
 3. If a result returns `needs-handle` (a post URL without the account name), open the post in the browser, read the account name from the page title or meta description, and add `https://www.instagram.com/<handle>/` as a candidate with the same snippet.
 4. If few candidates come back, try variations: other words for the subject, the local language, nearby places. Tell the user what you tried.
@@ -41,12 +44,11 @@ Add accepted phrases to `searchTerms` or to a `mentions` check, as the user chos
 Repeat until `mss next` returns `done: true`:
 
 1. `mss next <runDir>` gives `handle`, `url` and `waitSeconds`, or `done` with a reason.
-2. Wait `waitSeconds` before opening the page (`browser_wait_for` with that time).
+2. Wait `waitSeconds` (`browser_wait_for` with that time). When no page is open yet, as on the first visit, skip the wait.
 3. `browser_navigate` to the `url`.
-4. On the first visit, Instagram shows a cookie dialog. Choose the option that declines optional cookies. Close the login dialog with `browser_press_key` Escape if one appears.
-5. Run `browser_evaluate` with the full contents of `scripts/extract-profile.js` as the function.
-6. Save the returned JSON as `<runDir>/raw/<handle>.json`.
-7. Run `mss profile <runDir> --raw <runDir>/raw/<handle>.json`.
+4. On the first visit, Instagram shows a cookie dialog. Choose the option that declines optional cookies. A login dialog only needs closing (`browser_press_key` Escape) when it covers something you have to see or click.
+5. Run `browser_evaluate` with the full contents of `scripts/extract-profile.js` as the function, and set its `filename` to `<runDir>/raw/<handle>.json` so the result is saved without you copying it. If your tool has no `filename`, write the returned JSON to that file.
+6. Run `mss profile <runDir> --raw <runDir>/raw/<handle>.json`. Its answer includes the bio, links, follower count and last post date, so there is no need to open or search the raw file.
 
 When `next` says `blocked-twice`, Instagram is showing login walls. Stop visiting, tell the user, and go to export with what you have. When it says `budget-used`, say how many were visited and offer to export.
 

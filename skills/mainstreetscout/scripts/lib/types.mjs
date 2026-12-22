@@ -11,7 +11,7 @@
  *
  * @typedef {{ version: 2, request?: string, subject: string, location: Location | null,
  *   languages: string[], searchTerms: string[], checks: Check[],
- *   exclude: { handles: string[], crmCsv: string | null }, limit: number, remember: boolean,
+ *   exclude: { handles: string[], crmCsv: string | null }, limit: number, maxVisits?: number, remember: boolean,
  *   signals?: Signals }} Criteria
  *
  * Optional extra columns; absent means today's output, unchanged.

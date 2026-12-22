@@ -20,8 +20,7 @@ export function buildSearchQueries(criteria) {
     .slice(0, 2);
 
   /** @param {string[]} parts */
-  const query = (...parts) =>
-    ['site:instagram.com', ...parts].join(' ').replace(/\s+/g, ' ').trim();
+  const query = (...parts) => parts.join(' ').replace(/\s+/g, ' ').trim();
 
   const queries = terms.map((term) => query(term, place));
   for (const term of terms.slice(0, 2)) {

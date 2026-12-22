@@ -23,6 +23,12 @@ What the live pages showed that the fixtures did not:
 - **`threads.com` links.** A bio linked to `threads.com`, which was classified as `own-site` because only `threads.net` was listed. Fixed: `threads.com` is now `social`, with a test.
 - Telegram links (`t.me`) were classified as `messaging`, as expected.
 
+## Installed plugin, 22 December 2026
+
+Version 0.3.0, installed from GitHub on Windows with the two README commands, then run in a fresh Claude Code session with tools approved in advance. Request: skincare brands under 20,000 followers that sell online, at most 10 profiles. 10 visited, 2 qualified, 8 rejected. About 7 minutes and 125 turns in total.
+
+Found, and fixed after this run: `leads.md` gave the follower count as the reason; an account that had not posted for over a year passed because nothing asked about activity; queries started with `site:`, which the search tool ignored; there was no setting for a visit cap; the first wait failed because no page was open; and many turns went on adding candidates one by one and searching saved files. The fixes have not had a live run yet. Permission prompts were not tested.
+
 ## End-to-end run, 8 December 2026
 
 Three runs through the scripts against live, logged-out Instagram, with `limit` 10 each. The browser was the built-in browser of the Claude desktop app running the same extraction snippet; criteria confirmation and hint handling were covered by the skill evals (`docs/evals.md`) instead of a fresh session.

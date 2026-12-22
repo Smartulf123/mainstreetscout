@@ -15,6 +15,7 @@ The user describes what they want. Your job is to write that down as a file the 
 | `checks` | The conditions, each `must` or `nice`. See below. |
 | `exclude` | `{ "handles": ["@known"], "crmCsv": "crm-export.csv" }` to skip accounts the user already knows. A relative CSV path is read from the folder that holds the run folders. |
 | `limit` | How many qualified leads to stop at. Default 25, at most 100. |
+| `maxVisits` | Only when the user caps how many profiles to open ("check at most 10"). A whole number from 1 to 60. Leave it out otherwise; 60 is the ceiling. |
 | `remember` | `true` when the user wants this run's leads remembered and earlier remembered leads skipped. Default `false`. Ask; never turn it on by yourself. |
 | `signals` | Optional. Extra columns for the export, each off unless set to `true`: `reels`, `cadence`, `ratings`, `contentGap`. Leave the field out for the usual output. See "Optional signals" below. |
 
@@ -47,6 +48,7 @@ One yes-or-no question about something visible on the profile. Good: "Does this 
 
 - No subject ("find me some leads"): ask what kind of accounts and where. Do not search.
 - No place: search anywhere and say so. Ask only if the subject makes no sense without one.
+- No condition on recent activity: ask whether to require a recent post (see `workflow.md`), and add it only on a yes.
 - No conditions at all: run with no checks and say that every account found will count as qualified.
 
 ## Optional signals
