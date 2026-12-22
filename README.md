@@ -92,7 +92,7 @@ Claude can also remember who it has shown you, so the next run skips them. It as
 ## Limits
 
 - **It does not contact anyone.** No logging in, messages, follows or likes.
-- **It is slow on purpose.** At most 60 profiles a run, with pauses between them. A 10-profile test took about six minutes, and it counts against your Claude usage limit.
+- **It is slow on purpose.** At most 60 profiles a run, with pauses between them. Two 10-profile tests took six to eight minutes each, and a run counts against your Claude usage limit.
 - **It only finds accounts that show up in web search.**
 - **It cannot read captions or open bio links.** It sees what a logged-out visitor sees.
 - **Instagram may block it.** After two blocked profiles in a row, it stops and gives you what it has.
