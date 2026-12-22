@@ -144,3 +144,20 @@ it('shows why each lead passed, preferring the judged evidence', () => {
   const row = md.split('\n').find((line) => line.includes('[@lead_one]'));
   expect(row).toContain('| class poster in grid |');
 });
+
+it('keeps text from a profile from becoming links, images or HTML in leads.md', () => {
+  recordJudgement(seededRun, {
+    handle: 'lead_one',
+    check: 'classes',
+    pass: true,
+    evidence: 'bio: ![x](https://bad.example/p.png) <img src=x> | www.bad.example',
+  });
+  exportRun(seededRun, crit, today);
+  const md = readFileSync(path.join(seededRun, 'leads.md'), 'utf8');
+  const row = md.split('\n').find((line) => line.includes('[@lead_one]')) ?? '';
+  expect(row).not.toContain('![x](');
+  expect(row).not.toContain('<img');
+  expect(row).not.toContain('https://bad.example');
+  expect(row).not.toContain('www.bad.example');
+  expect(row).toContain('bad');
+});

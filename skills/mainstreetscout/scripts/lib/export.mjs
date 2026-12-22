@@ -147,6 +147,23 @@ export function exportRun(runDir, criteria, today) {
 }
 
 /**
+ * Bios and search results are written by strangers, so none of it may turn into Markdown, HTML
+ * or an automatic link.
+ * @param {string} text
+ */
+function plain(text) {
+  return text
+    .replace(/\s+/g, ' ')
+    .replace(/\|/g, '/')
+    .replace(/[\\`*_[\]]/g, '\\$&')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/:\/\//g, '\\://')
+    .replace(/www\./gi, (m) => `${m.slice(0, 3)}\\.`);
+}
+
+/**
  * @param {string} runDir
  * @param {Criteria} criteria
  * @param {Record<string, number>} counts
@@ -156,7 +173,7 @@ export function exportRun(runDir, criteria, today) {
  */
 function renderMarkdown(runDir, criteria, counts, qualified, unknown, unavailable) {
   const lines = [`# Leads: ${path.basename(runDir)}`, ''];
-  const request = String(criteria.request ?? criteria.subject).trim();
+  const request = plain(String(criteria.request ?? criteria.subject).trim());
   const stop = /[.!?]$/.test(request) ? '' : '.';
   lines.push(
     `Request: ${request}${stop} Visited ${counts.visited}: ` +
@@ -176,13 +193,11 @@ function renderMarkdown(runDir, criteria, counts, qualified, unknown, unavailabl
       const judged = passed.filter((/** @type {CheckResult} */ r) => r.by === 'agent');
       const evidence = (judged.length > 0 ? judged : passed)
         .map((/** @type {CheckResult} */ r) => r.evidence)
-        .join('; ')
-        .replace(/\|/g, '/')
-        .replace(/\s+/g, ' ');
+        .join('; ');
       lines.push(
         `| ${i + 1} | [@${e.handle}](${e.profile.url}) | ${e.score} | ` +
           `${e.profile.followers ?? '?'} | ${e.profile.lastPostDate ?? '?'} | ` +
-          `${e.evaluation.agentJudged ? 'yes' : 'no'} | ${evidence} |`,
+          `${e.evaluation.agentJudged ? 'yes' : 'no'} | ${plain(evidence)} |`,
       );
     });
     lines.push('');
@@ -195,7 +210,7 @@ function renderMarkdown(runDir, criteria, counts, qualified, unknown, unavailabl
     for (const e of unknown) {
       const open = e.evaluation.results
         .filter((/** @type {CheckResult} */ r) => r.level === 'must' && r.pass === null)
-        .map((/** @type {CheckResult} */ r) => r.label)
+        .map((/** @type {CheckResult} */ r) => plain(r.label))
         .join(', ');
       lines.push(`- [@${e.handle}](${e.profile.url}): could not confirm ${open}`);
     }
