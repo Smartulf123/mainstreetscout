@@ -27,7 +27,9 @@ What the live pages showed that the fixtures did not:
 
 Version 0.3.0, installed from GitHub on Windows with the two README commands, then run in a fresh Claude Code session with tools approved in advance. Request: skincare brands under 20,000 followers that sell online, at most 10 profiles. 10 visited, 2 qualified, 8 rejected. About 7 minutes and 125 turns in total.
 
-Found, and fixed after this run: `leads.md` gave the follower count as the reason; an account that had not posted for over a year passed because nothing asked about activity; queries started with `site:`, which the search tool ignored; there was no setting for a visit cap; the first wait failed because no page was open; and many turns went on adding candidates one by one and searching saved files. The fixes have not had a live run yet. Permission prompts were not tested.
+Found, and fixed after this run: `leads.md` gave the follower count as the reason; an account that had not posted for over a year passed because nothing asked about activity; queries started with `site:`, which the search tool ignored; there was no setting for a visit cap; the first wait failed because no page was open; and many turns went on adding candidates one by one and searching saved files. Permission prompts were not tested.
+
+Same request again with the fixes, installed from a local copy, with the 90-day activity question answered yes. 10 visited, 6 qualified, 3 rejected for no post in 90 days, 1 could not be read. 99 turns and about 8 minutes in total. Still open: a follower count Instagram shows rounded, such as 20K, passes a 20,000 maximum although the real number may be higher.
 
 ## End-to-end run, 8 December 2026
 
